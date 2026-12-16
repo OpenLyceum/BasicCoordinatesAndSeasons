@@ -24,9 +24,9 @@ Each screen folder:
 
 src/common/                              shared sky engine + sim-wide helpers
   ├─ SunPosition.ts                      seasons physics (pure, unit-tested)
-  ├─ SkyCoordinates.ts                   spherical astronomy (pure; alt-az API reserved/unused here)
+  ├─ SkyCoordinates.ts                   spherical astronomy (pure, pole-safe component form; alt-az API reserved/unused here)
   ├─ SkyProjection.ts                    orthographic 3D→2D projector; dispose()
-  ├─ TimeModel.ts                        composable play/pause + elapsed time; dispose()
+  ├─ TimeModel.ts                        template-owned play/pause + speed clock (configured via options); dispose()
   ├─ formatAngles.ts                     DMS / decimal formatting
   ├─ view/skyGraphics.ts, starGraphics.ts
   ├─ view/CelestialSphereNode.ts, CoordinateGuideNode.ts, EarthGlobeNode.ts, FlatEarthMapNode.ts
@@ -54,7 +54,9 @@ Data flows Model → View through AXON `Property` objects. Generic engine files 
 | Celestial | `cec_sky.swf` | `skyMap/skyMap028.swf` |
 | Seasons | `seasons_ecliptic.swf` | `eclipticSimulator/eclipticSimulator025.swf` |
 
-`npm run decompile` extracts ActionScript (see `scripts/decompile-flash.ts`).
+`npm run decompile` extracts ActionScript (see `scripts/decompile-flash.ts`), and
+`npm run generate:bright-star-catalog` (`scripts/generate-bright-star-catalog.ts`) regenerates
+`src/celestial/model/BrightStarCatalog.ts` from the decompiled `skyMap028.swf` source.
 
 ## Model components
 
@@ -76,13 +78,13 @@ Data flows Model → View through AXON `Property` objects. Generic engine files 
 | `starRaProperty`, `starDecProperty` | Guide star position |
 | `raOffsetProperty` | Flat sky map RA pan |
 | `coordinateFormatProperty` | Readout format |
-| `gridVisibleProperty`, `equatorVisibleProperty`, `eclipticVisibleProperty`, `galacticEquatorVisibleProperty`, `equinoxesAndSolsticesVisibleProperty`, `celestialPolesVisibleProperty`, `constellationsVisibleProperty` | Overlays |
+| `gridVisibleProperty`, `celestialEquatorVisibleProperty`, `eclipticVisibleProperty`, `galacticEquatorVisibleProperty`, `equinoxesAndSolsticesVisibleProperty`, `celestialPolesVisibleProperty`, `constellationsVisibleProperty` | Overlays |
 
 `step()` is a no-op.
 
 ### SeasonsModel
 
-Canonical state is `sunEclipticLongitudeProperty` (0° = March equinox). Derived quantities (`sunDeclinationProperty`, `sunRightAscensionProperty`, `noonSunAltitudeProperty`, `dayOfYearProperty`, month/day strings) use `SunPosition.ts`.
+Canonical state is `sunEclipticLongitudeProperty` (0° = March equinox). Derived quantities (`sunDeclinationProperty`, `sunRightAscensionProperty`, `noonSunAltitudeProperty`, `dayOfYearProperty`, `monthDayProperty`) use `SunPosition.ts`.
 
 | Property | Role |
 |---|---|
@@ -90,8 +92,8 @@ Canonical state is `sunEclipticLongitudeProperty` (0° = March equinox). Derived
 | `viewModeProperty` | Orbit vs celestial-sphere stage |
 | `earthViewModeProperty` | Side vs sun-facing close-up |
 | `sunbeamModeProperty` | Angle vs spread diagram |
-| `subsolarPointVisibleProperty`, label toggles | Diagram overlays |
-| `timer: TimeModel` | Play/pause; `step(dt)` advances λ☉ while playing |
+| `subsolarPointVisibleProperty`, `sphereLabelsVisibleProperty`, `earthLabelsVisibleProperty` | Diagram overlays |
+| `timer: TimeModel` | Play/pause + speed (`SEASONS_TIME_SPEED_MULTIPLIERS`: Normal = 1, Slow = 1/3); `step(dt)` advances λ☉ while playing, `stepForward(dt)` advances while paused |
 
 ## View components (per screen)
 
@@ -109,13 +111,14 @@ Sphere scenes follow RotatingSky paint order: `backLayer` (dashed far side) → 
 - **Canonical seasons state = λ☉**, not raw day-of-year index.
 - **Granular terrestrial toggles** instead of a single "reference circles" flag.
 - **`DEFAULT_EARTH_MAP_RESOLUTION = "high"`** (Natural Earth); overridable via `?earthMapResolution=` and Preferences → Simulation.
-- **`SkyCoordinates` alt-az API** is tested and reserved for horizon views in sibling sims; unused here.
+- **`SkyCoordinates` alt-az API** is tested and reserved for horizon views in sibling sims (unused here); `equatorialToHorizontal` and `horizontalToEquatorial` use component form without dividing by `cos(latitude)` or `cos(dec)` so transforms stay exact at the poles.
+- **Arrows-only marker keyboard help** — `MoveMarkerKeyboardHelpSection` (`src/common/view/MoveMarkerKeyboardHelpSection.ts`) documents arrow-key movement matching the marker `KeyboardListener` bindings across all three screens.
 
 ## Common components
 
 - `BasicCoordinatesAndSeasonsPanel` — pre-themed panel; projector-mode switching is automatic.
 - `BasicCoordinatesAndSeasonsButtonOptions` / `ControlOptions` — flat button/combo/checkbox bundles.
-- `TimeModel` — composed into `SeasonsModel` only.
+- `TimeModel` — template-owned timing model, composed into `SeasonsModel` only and configured with `SEASONS_TIME_SPEED_MULTIPLIERS` from `src/BasicCoordinatesAndSeasonsConstants.ts`.
 
 ## Disposal
 
@@ -127,13 +130,19 @@ Sphere scenes follow RotatingSky paint order: `backLayer` (dashed far side) → 
 
 | File | Covers |
 |---|---|
-| `SunPosition.test.ts` | Cardinal δ☉/α☉, noon altitude, day↔λ☉, calendar |
-| `SkyCoordinates.test.ts` | RA/Dec vectors, alt-az round-trips |
-| `skyGraphics.test.ts` | Projection helpers |
-| `formatAngles.test.ts` | DMS formatting |
-| `TerrestrialModel.test.ts`, `CelestialModel.test.ts`, `SeasonsModel.test.ts` | Defaults, reset, stepping |
-| `TimeModel.test.ts` | Clock behavior |
-| `memory-leak.test.ts` | `TimeModel` dispose + GC |
+| `tests/SunPosition.test.ts` | Cardinal δ☉/α☉, noon altitude, day↔λ☉, calendar |
+| `tests/SkyCoordinates.test.ts` | RA/Dec vectors, alt-az round-trips (including polar latitudes) |
+| `tests/skyGraphics.test.ts` | Projection helpers |
+| `tests/formatAngles.test.ts` | DMS formatting |
+| `tests/TerrestrialModel.test.ts`, `tests/CelestialModel.test.ts`, `tests/SeasonsModel.test.ts` | Defaults, reset, stepping |
+| `tests/TimeModel.test.ts` | Clock and speed-multiplier behavior |
+| `tests/memory-leak.test.ts` | `SkyProjection` and `TimeModel` dispose + GC |
+
+Additional suites:
+
+- `npm run test:soak:headless` (`tests/soak/headless.soak.ts`) and `npm run test:soak:browser` (`tests/soak/browser.spec.ts`) — memory and Reset-All soak checks.
+- `npm run test:fuzz` (`tests/fuzz/fuzz.spec.ts`) — Playwright fuzz test.
+- `npm run test:architecture` (`tests/architecture.node-test.ts`, `tests/biome-plugins.node-test.ts`) — dependency-cruiser and Biome plugin tests.
 
 ## Multi-screen simulations
 
