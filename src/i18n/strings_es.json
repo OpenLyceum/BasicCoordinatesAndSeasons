@@ -12,7 +12,6 @@
         "controlArea": "El área de control tiene campos de latitud y longitud e interruptores para el meridiano de Greenwich, los meridianos, los paralelos de latitud, la Línea Internacional de Cambio de Fecha, las líneas geográficas, las etiquetas de los elementos y las ciudades, además de un botón Restablecer todo.",
         "interactionHint": "Arrastra el observador en el mapa o el globo, o escribe una latitud o longitud, para explorar las coordenadas de la Tierra."
       },
-      "currentDetails": "La pantalla está en su estado inicial.",
       "currentDetailsPattern": "El observador está en {{latitude}}, {{longitude}}.",
       "positionResponsePattern": "{{latitude}}, {{longitude}}",
       "controls": {
@@ -39,7 +38,6 @@
         "controlArea": "El área de control tiene campos de ascensión recta y declinación, interruptores para la cuadrícula, el ecuador celeste, la eclíptica, el ecuador galáctico, los equinoccios y solsticios, los polos y las constelaciones del zodíaco, además de un selector de formato de coordenadas, botones de desplazamiento del mapa y un botón Restablecer todo.",
         "interactionHint": "Arrastra la estrella en el mapa o la esfera, o escribe una ascensión recta o declinación, para explorar las coordenadas celestes."
       },
-      "currentDetails": "La pantalla está en su estado inicial.",
       "currentDetailsPattern": "La estrella está en ascensión recta {{ra}} horas y declinación {{dec}} grados.",
       "positionResponsePattern": "Ascensión recta {{ra}} horas, declinación {{dec}} grados",
       "controls": {
@@ -61,7 +59,6 @@
         "controlArea": "El área de control tiene reproducir/pausar, un control de latitud, lecturas de la fecha, la declinación y la ascensión recta del Sol y la altitud del Sol al mediodía, además de interruptores y un botón Restablecer todo.",
         "interactionHint": "Reproduce la animación o arrastra la Tierra por su órbita, y cambia la latitud, para ver cómo surgen las estaciones."
       },
-      "currentDetails": "La pantalla está en su estado inicial.",
       "currentDetailsPattern": "Es {{date}}. La declinación del Sol es {{declination}} grados; a la latitud {{latitude}} grados la altitud del Sol al mediodía es {{altitude}} grados.",
       "dateResponsePattern": "Fecha {{date}}",
       "latitudeResponsePattern": "Latitud {{latitude}}",
@@ -82,8 +79,6 @@
     "unknownValue": "—",
     "fieldLabelPattern": "{{label}}:",
     "longitude": "Longitud",
-    "rightAscension": "AR",
-    "declination": "Dec",
     "rightAscensionLong": "ascensión recta",
     "declinationLong": "declinación",
     "observerLocation": "Ubicación del observador",
@@ -120,13 +115,9 @@
     "date": "Fecha",
     "sunDeclination": "Declinación del Sol",
     "sunRightAscension": "Ascensión recta del Sol",
-    "noonSunAltitude": "Altitud del Sol al mediodía",
-    "eclipticLongitude": "Longitud eclíptica",
     "showSubsolarPoint": "Punto subsolar",
     "orbitView": "Vista de la órbita",
     "celestialSphere": "Esfera celeste",
-    "startAnimation": "Iniciar animación",
-    "stopAnimation": "Detener animación",
     "dragPerspectiveHint": "haz clic y arrastra para cambiar la perspectiva",
     "dragEarthHint": "haz clic y arrastra la Tierra para cambiar su posición en la órbita",
     "dragLatitudeHint": "el círculo de latitud rojo marca la latitud del observador",

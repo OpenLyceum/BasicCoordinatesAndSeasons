@@ -12,7 +12,6 @@
         "controlArea": "La zone de contrôle comporte des champs de latitude et de longitude et des interrupteurs pour le méridien de Greenwich, les méridiens, les parallèles de latitude, la ligne de changement de date, les lignes géographiques, les étiquettes des éléments et les villes, plus un bouton Tout réinitialiser.",
         "interactionHint": "Déplacez l'observateur sur la carte ou le globe, ou saisissez une latitude ou une longitude, pour explorer les coordonnées de la Terre."
       },
-      "currentDetails": "L'écran est dans son état initial.",
       "currentDetailsPattern": "L'observateur est à {{latitude}}, {{longitude}}.",
       "positionResponsePattern": "{{latitude}}, {{longitude}}",
       "controls": {
@@ -39,7 +38,6 @@
         "controlArea": "La zone de contrôle comporte des champs d'ascension droite et de déclinaison, des interrupteurs pour la grille, l'équateur céleste, l'écliptique, l'équateur galactique, les équinoxes et solstices, les pôles et les constellations du zodiaque, plus un sélecteur de format de coordonnées, des boutons de décalage de la carte et un bouton Tout réinitialiser.",
         "interactionHint": "Déplacez l'étoile sur la carte ou la sphère, ou saisissez une ascension droite ou une déclinaison, pour explorer les coordonnées célestes."
       },
-      "currentDetails": "L'écran est dans son état initial.",
       "currentDetailsPattern": "L'étoile est à l'ascension droite {{ra}} heures et à la déclinaison {{dec}} degrés.",
       "positionResponsePattern": "Ascension droite {{ra}} heures, déclinaison {{dec}} degrés",
       "controls": {
@@ -61,7 +59,6 @@
         "controlArea": "La zone de contrôle comporte lecture/pause, une commande de latitude, des affichages de la date, de la déclinaison et de l'ascension droite du Soleil et de la hauteur du Soleil à midi, ainsi que des interrupteurs et un bouton Tout réinitialiser.",
         "interactionHint": "Lancez l'animation ou déplacez la Terre sur son orbite, et changez la latitude, pour voir comment naissent les saisons."
       },
-      "currentDetails": "L'écran est dans son état initial.",
       "currentDetailsPattern": "Nous sommes le {{date}}. La déclinaison du Soleil est de {{declination}} degrés ; à la latitude {{latitude}} degrés, la hauteur du Soleil à midi est de {{altitude}} degrés.",
       "dateResponsePattern": "Date {{date}}",
       "latitudeResponsePattern": "Latitude {{latitude}}",
@@ -82,8 +79,6 @@
     "unknownValue": "—",
     "fieldLabelPattern": "{{label}}:",
     "longitude": "Longitude",
-    "rightAscension": "AD",
-    "declination": "Déc",
     "rightAscensionLong": "ascension droite",
     "declinationLong": "déclinaison",
     "observerLocation": "Position de l'observateur",
@@ -120,13 +115,9 @@
     "date": "Date",
     "sunDeclination": "Déclinaison du Soleil",
     "sunRightAscension": "Ascension droite du Soleil",
-    "noonSunAltitude": "Hauteur du Soleil à midi",
-    "eclipticLongitude": "Longitude écliptique",
     "showSubsolarPoint": "Point subsolaire",
     "orbitView": "Vue de l'orbite",
     "celestialSphere": "Sphère céleste",
-    "startAnimation": "Démarrer l'animation",
-    "stopAnimation": "Arrêter l'animation",
     "dragPerspectiveHint": "cliquez et glissez pour changer de perspective",
     "dragEarthHint": "cliquez et glissez la Terre pour changer sa position sur l'orbite",
     "dragLatitudeHint": "le cercle de latitude rouge indique la latitude de l'observateur",

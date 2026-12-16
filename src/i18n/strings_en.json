@@ -12,7 +12,6 @@
         "controlArea": "The control area has latitude and longitude fields and toggles for the prime meridian, meridians, parallels of latitude, the International Date Line, geographical lines, feature labels, and cities, plus a Reset All button.",
         "interactionHint": "Drag the observer on the map or globe, or type a latitude or longitude, to explore Earth's coordinates."
       },
-      "currentDetails": "The screen is in its initial state.",
       "currentDetailsPattern": "The observer is at {{latitude}}, {{longitude}}.",
       "positionResponsePattern": "{{latitude}}, {{longitude}}",
       "controls": {
@@ -39,7 +38,6 @@
         "controlArea": "The control area has right-ascension and declination fields, toggles for the grid, celestial equator, ecliptic, galactic equator, equinoxes and solstices, poles, and zodiac constellations, plus a coordinate-format toggle, map-shift buttons, and a Reset All button.",
         "interactionHint": "Drag the star on the map or the sphere, or type a right ascension or declination, to explore celestial coordinates."
       },
-      "currentDetails": "The screen is in its initial state.",
       "currentDetailsPattern": "The star is at right ascension {{ra}} hours and declination {{dec}} degrees.",
       "positionResponsePattern": "Right ascension {{ra}} hours, declination {{dec}} degrees",
       "controls": {
@@ -61,7 +59,6 @@
         "controlArea": "The control area has play/pause, a latitude control, readouts for the date, the Sun's declination and right ascension, and the noon Sun altitude, plus toggles and a Reset All button.",
         "interactionHint": "Play the animation or drag Earth around its orbit, and change the latitude, to see how the seasons arise."
       },
-      "currentDetails": "The screen is in its initial state.",
       "currentDetailsPattern": "It is {{date}}. The Sun's declination is {{declination}} degrees; at latitude {{latitude}} degrees the noon Sun altitude is {{altitude}} degrees.",
       "dateResponsePattern": "Date {{date}}",
       "latitudeResponsePattern": "Latitude {{latitude}}",
@@ -82,8 +79,6 @@
     "unknownValue": "—",
     "fieldLabelPattern": "{{label}}:",
     "longitude": "Longitude",
-    "rightAscension": "RA",
-    "declination": "Dec",
     "rightAscensionLong": "right ascension",
     "declinationLong": "declination",
     "observerLocation": "Observer's Location",
@@ -120,13 +115,9 @@
     "date": "Date",
     "sunDeclination": "Sun's declination",
     "sunRightAscension": "Sun's right ascension",
-    "noonSunAltitude": "Noon Sun altitude",
-    "eclipticLongitude": "Ecliptic longitude",
     "showSubsolarPoint": "Subsolar point",
     "orbitView": "Orbit view",
     "celestialSphere": "Celestial sphere",
-    "startAnimation": "Start animation",
-    "stopAnimation": "Stop animation",
     "dragPerspectiveHint": "click and drag to change perspective",
     "dragEarthHint": "click and drag Earth to change its position on the orbital path",
     "dragLatitudeHint": "the red latitude circle marks the observer's latitude",
