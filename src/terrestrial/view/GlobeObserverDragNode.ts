@@ -23,6 +23,7 @@
 
 import { Multilink, type NumberProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { clamp } from "scenerystack/dot";
+import { Shape } from "scenerystack/kite";
 import { Circle, DragListener, KeyboardListener, Node } from "scenerystack/scenery";
 import { LATITUDE_RANGE, LOCATION_STEP_DEGREES } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import BasicCoordinatesAndSeasonsHotkeyData from "../../common/BasicCoordinatesAndSeasonsHotkeyData.js";
@@ -71,6 +72,7 @@ export class GlobeObserverDragNode extends Node {
       cursor: "pointer",
       tagName: "div",
       focusable: true,
+      focusHighlight: Shape.circle(0, 0, MARKER_GRAB_RADIUS + 2),
       accessibleName: a11y.controls.globeObserverStringProperty,
       accessibleHelpText: a11y.controls.globeObserverHelpStringProperty,
     });

@@ -18,7 +18,7 @@
 
 import { Multilink, Property, type TReadOnlyProperty } from "scenerystack/axon";
 import { Matrix3, Vector2, Vector3 } from "scenerystack/dot";
-import { Shape } from "scenerystack/kite";
+import { LineStyles, Shape } from "scenerystack/kite";
 import { Circle, DragListener, KeyboardListener, Line, Node, Path, Text } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import BasicCoordinatesAndSeasonsColors from "../../BasicCoordinatesAndSeasonsColors.js";
@@ -237,6 +237,9 @@ export class EarthFromSunNode extends Node {
         const latShape = new Shape();
         addFrontHemisphereSmoothPolyline(projection, smallCirclePoints(NCP, 90 - latitude), latShape, project, true);
         latitudeCircle.shape = latShape;
+        latitudeCircle.focusHighlight = latShape.bounds.isEmpty()
+          ? Shape.circle(0, 0, r + 4)
+          : latShape.getStrokedShape(new LineStyles({ lineWidth: 12, lineCap: "round" }));
 
         // Subsolar point at the centre (the Sun is directly overhead there).
         subsolarDot.center = Vector2.ZERO;

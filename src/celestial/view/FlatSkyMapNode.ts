@@ -397,6 +397,7 @@ export class FlatSkyMapNode extends Node {
       cursor: "pointer",
       tagName: "div",
       focusable: true,
+      focusHighlight: Shape.circle(0, 0, STAR_RADIUS + 6),
       accessibleName: options.accessibleName,
       ...(options.accessibleHelpText && { accessibleHelpText: options.accessibleHelpText }),
     });

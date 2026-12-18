@@ -157,6 +157,8 @@ export class EarthCloseUpNode extends Node {
       ...(options.accessibleHelpText && { accessibleHelpText: options.accessibleHelpText }),
     });
 
+    observer.focusHighlight = Shape.bounds(observer.localBounds.dilated(5));
+
     super({
       children: [earth, land, night, grid, southAxis, northAxis, rayLayer, subsolarDot, labelsLayer, observer],
     });
