@@ -5,75 +5,6 @@
     "celestial": "Celestial Coordinates",
     "seasons": "Seasons"
   },
-  "a11y": {
-    "terrestrial": {
-      "screenSummary": {
-        "playArea": "The play area shows a flat map of Earth and a globe. A draggable observer marker sets one latitude and longitude, shown on both.",
-        "controlArea": "The control area has latitude and longitude fields and toggles for the prime meridian, meridians, parallels of latitude, the International Date Line, geographical lines, feature labels, and cities, plus a Reset All button.",
-        "interactionHint": "Drag the observer on the map or globe, or type a latitude or longitude, to explore Earth's coordinates."
-      },
-      "currentDetailsPattern": "The observer is at {{latitude}}, {{longitude}}.",
-      "positionResponsePattern": "{{latitude}}, {{longitude}}",
-      "controls": {
-        "primeMeridian": "Show the prime meridian, the meridian at zero degrees longitude",
-        "meridians": "Show a series of meridians, lines of constant longitude",
-        "parallels": "Show a series of parallels of latitude, lines of constant latitude",
-        "dateLine": "Show the International Date Line",
-        "geographicalLines": "Show the equator, tropics, arctic and antarctic circles, and the poles",
-        "labels": "Label the visible map features with their names",
-        "showCities": "Label reference cities on the map",
-        "panWest": "Pan the map west",
-        "panEast": "Pan the map east",
-        "globeObserver": "Globe observer",
-        "globeObserverHelp": "Drag the observer marker to move it, or use the arrow keys to nudge its latitude and longitude.",
-        "globeOrientation": "Globe orientation",
-        "globeOrientationHelp": "Drag the globe to rotate it, or use the arrow keys. Hold Alt and drag to spin it about the vertical axis.",
-        "googleMaps": "Open the current location in Google Maps",
-        "useMyLocation": "Set the observer to my current location"
-      }
-    },
-    "celestial": {
-      "screenSummary": {
-        "playArea": "The play area shows a flat sky map and a celestial sphere. A draggable star sets one right ascension and declination, shown on both.",
-        "controlArea": "The control area has right-ascension and declination fields, toggles for the grid, celestial equator, ecliptic, galactic equator, equinoxes and solstices, poles, and zodiac constellations, plus a coordinate-format toggle, map-shift buttons, and a Reset All button.",
-        "interactionHint": "Drag the star on the map or the sphere, or type a right ascension or declination, to explore celestial coordinates."
-      },
-      "currentDetailsPattern": "The star is at right ascension {{ra}} hours and declination {{dec}} degrees.",
-      "positionResponsePattern": "Right ascension {{ra}} hours, declination {{dec}} degrees",
-      "controls": {
-        "flatSkyMapStar": "Sky map star",
-        "flatSkyMapStarHelp": "Drag or use the arrow keys to move the star. Right ascension increases to the left.",
-        "celestialSphere": "Celestial sphere",
-        "celestialSphereHelp": "Drag or use the arrow keys to rotate the sphere.",
-        "guideStar": "Guide star",
-        "guideStarHelp": "Drag or use the arrow keys to move the star's right ascension and declination.",
-        "shiftMapLeft": "Shift the sky map left",
-        "shiftMapRight": "Shift the sky map right",
-        "rotateSphereLeft": "Rotate the celestial sphere left",
-        "rotateSphereRight": "Rotate the celestial sphere right"
-      }
-    },
-    "seasons": {
-      "screenSummary": {
-        "playArea": "The play area shows Earth orbiting the Sun with a fixed tilted axis, the Sun riding the ecliptic on a celestial sphere, an Earth close-up with its day/night terminator, and a sunbeam panel.",
-        "controlArea": "The control area has play/pause, a latitude control, readouts for the date, the Sun's declination and right ascension, and the noon Sun altitude, plus toggles and a Reset All button.",
-        "interactionHint": "Play the animation or drag Earth around its orbit, and change the latitude, to see how the seasons arise."
-      },
-      "currentDetailsPattern": "It is {{date}}. The Sun's declination is {{declination}} degrees; at latitude {{latitude}} degrees the noon Sun altitude is {{altitude}} degrees.",
-      "dateResponsePattern": "Date {{date}}",
-      "latitudeResponsePattern": "Latitude {{latitude}}",
-      "controls": {
-        "earth": "Earth on its orbit",
-        "earthHelp": "Drag Earth around its orbit, or use the arrow keys, to change the date."
-      }
-    },
-    "common": {
-      "cameraRotatedResponsePattern": "View turned to {{azimuth}}° around and {{elevation}}° up.",
-      "fieldAccessibleNamePattern": "{{label}}, {{value}}",
-      "fieldEditResponsePattern": "Editing {{value}}",
-      "fieldBlank": "blank"
-    }
-  },
   "controls": {
     "latitude": "Latitude",
     "unknownValue": "—",
@@ -179,12 +110,6 @@
     "rotateSphereAboutZenith": "Rotate the sphere about the zenith",
     "hourCircleZero": "0ʰ"
   },
-  "preferences": {
-    "title": "Simulation",
-    "earthMapResolution": "Earth Map Detail",
-    "earthMapResolutionLow": "Low (NAAP outline)",
-    "earthMapResolutionHigh": "High (Natural Earth)"
-  },
   "cities": {
     "buenosAires": "Buenos Aires, Argentina",
     "lima": "Lima, Peru",
@@ -206,5 +131,80 @@
     "moscow": "Moscow, Russia",
     "capeTown": "Cape Town, South Africa",
     "mcMurdo": "McMurdo Station"
+  },
+  "a11y": {
+    "terrestrial": {
+      "screenSummary": {
+        "playArea": "The play area shows a flat map of Earth and a globe. A draggable observer marker sets one latitude and longitude, shown on both.",
+        "controlArea": "The control area has latitude and longitude fields and toggles for the prime meridian, meridians, parallels of latitude, the International Date Line, geographical lines, feature labels, and cities, plus a Reset All button.",
+        "interactionHint": "Drag the observer on the map or globe, or type a latitude or longitude, to explore Earth's coordinates."
+      },
+      "currentDetailsPattern": "The observer is at {{latitude}}, {{longitude}}.",
+      "positionResponsePattern": "{{latitude}}, {{longitude}}",
+      "controls": {
+        "primeMeridian": "Show the prime meridian, the meridian at zero degrees longitude",
+        "meridians": "Show a series of meridians, lines of constant longitude",
+        "parallels": "Show a series of parallels of latitude, lines of constant latitude",
+        "dateLine": "Show the International Date Line",
+        "geographicalLines": "Show the equator, tropics, arctic and antarctic circles, and the poles",
+        "labels": "Label the visible map features with their names",
+        "showCities": "Label reference cities on the map",
+        "panWest": "Pan the map west",
+        "panEast": "Pan the map east",
+        "globeObserver": "Globe observer",
+        "globeObserverHelp": "Drag the observer marker to move it, or use the arrow keys to nudge its latitude and longitude.",
+        "globeOrientation": "Globe orientation",
+        "globeOrientationHelp": "Drag the globe to rotate it, or use the arrow keys. Hold Alt and drag to spin it about the vertical axis.",
+        "googleMaps": "Open the current location in Google Maps",
+        "useMyLocation": "Set the observer to my current location"
+      }
+    },
+    "celestial": {
+      "screenSummary": {
+        "playArea": "The play area shows a flat sky map and a celestial sphere. A draggable star sets one right ascension and declination, shown on both.",
+        "controlArea": "The control area has right-ascension and declination fields, toggles for the grid, celestial equator, ecliptic, galactic equator, equinoxes and solstices, poles, and zodiac constellations, plus a coordinate-format toggle, map-shift buttons, and a Reset All button.",
+        "interactionHint": "Drag the star on the map or the sphere, or type a right ascension or declination, to explore celestial coordinates."
+      },
+      "currentDetailsPattern": "The star is at right ascension {{ra}} hours and declination {{dec}} degrees.",
+      "positionResponsePattern": "Right ascension {{ra}} hours, declination {{dec}} degrees",
+      "controls": {
+        "flatSkyMapStar": "Sky map star",
+        "flatSkyMapStarHelp": "Drag or use the arrow keys to move the star. Right ascension increases to the left.",
+        "celestialSphere": "Celestial sphere",
+        "celestialSphereHelp": "Drag or use the arrow keys to rotate the sphere.",
+        "guideStar": "Guide star",
+        "guideStarHelp": "Drag or use the arrow keys to move the star's right ascension and declination.",
+        "shiftMapLeft": "Shift the sky map left",
+        "shiftMapRight": "Shift the sky map right",
+        "rotateSphereLeft": "Rotate the celestial sphere left",
+        "rotateSphereRight": "Rotate the celestial sphere right"
+      }
+    },
+    "seasons": {
+      "screenSummary": {
+        "playArea": "The play area shows Earth orbiting the Sun with a fixed tilted axis, the Sun riding the ecliptic on a celestial sphere, an Earth close-up with its day/night terminator, and a sunbeam panel.",
+        "controlArea": "The control area has play/pause, a latitude control, readouts for the date, the Sun's declination and right ascension, and the noon Sun altitude, plus toggles and a Reset All button.",
+        "interactionHint": "Play the animation or drag Earth around its orbit, and change the latitude, to see how the seasons arise."
+      },
+      "currentDetailsPattern": "It is {{date}}. The Sun's declination is {{declination}} degrees; at latitude {{latitude}} degrees the noon Sun altitude is {{altitude}} degrees.",
+      "dateResponsePattern": "Date {{date}}",
+      "latitudeResponsePattern": "Latitude {{latitude}}",
+      "controls": {
+        "earth": "Earth on its orbit",
+        "earthHelp": "Drag Earth around its orbit, or use the arrow keys, to change the date."
+      }
+    },
+    "common": {
+      "cameraRotatedResponsePattern": "View turned to {{azimuth}}° around and {{elevation}}° up.",
+      "fieldAccessibleNamePattern": "{{label}}, {{value}}",
+      "fieldEditResponsePattern": "Editing {{value}}",
+      "fieldBlank": "blank"
+    }
+  },
+  "preferences": {
+    "title": "Simulation",
+    "earthMapResolution": "Earth Map Detail",
+    "earthMapResolutionLow": "Low (NAAP outline)",
+    "earthMapResolutionHigh": "High (Natural Earth)"
   }
 }

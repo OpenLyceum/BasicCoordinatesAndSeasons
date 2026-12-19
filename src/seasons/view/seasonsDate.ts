@@ -12,7 +12,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import type { SeasonsModel } from "../model/SeasonsModel.js";
 
 export function createSeasonsDateProperty(model: SeasonsModel): TReadOnlyProperty<string> {
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
   const months = controls.months;
   const monthProps = [
     months.januaryStringProperty,

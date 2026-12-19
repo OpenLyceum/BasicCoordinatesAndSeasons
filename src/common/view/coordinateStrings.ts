@@ -16,7 +16,7 @@ const DECIMAL_PLACES = 1;
 
 /** "23.4°" */
 export function createDegreesStringProperty(valueProperty: TReadOnlyProperty<number>): TReadOnlyProperty<string> {
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
   return new DerivedProperty([controls.degreesPatternStringProperty, valueProperty], (pattern, value) =>
     StringUtils.fillIn(pattern, { value: toFixed(value, DECIMAL_PLACES) }),
   );
@@ -24,7 +24,7 @@ export function createDegreesStringProperty(valueProperty: TReadOnlyProperty<num
 
 /** "6.5 h" */
 export function createHoursStringProperty(valueProperty: TReadOnlyProperty<number>): TReadOnlyProperty<string> {
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
   return new DerivedProperty([controls.hoursPatternStringProperty, valueProperty], (pattern, value) =>
     StringUtils.fillIn(pattern, { value: toFixed(value, DECIMAL_PLACES) }),
   );
@@ -32,7 +32,7 @@ export function createHoursStringProperty(valueProperty: TReadOnlyProperty<numbe
 
 /** "40.8° N" / "33.9° S", with the localized hemisphere letter. */
 export function createLatitudeStringProperty(latitudeProperty: TReadOnlyProperty<number>): TReadOnlyProperty<string> {
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
   return new DerivedProperty(
     [
       controls.hemisphereAnglePatternStringProperty,
@@ -53,7 +53,7 @@ export function createLabelValueStringProperty(
   labelProperty: TReadOnlyProperty<string>,
   valueProperty: TReadOnlyProperty<string>,
 ): TReadOnlyProperty<string> {
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
   return new DerivedProperty(
     [controls.labelValuePatternStringProperty, labelProperty, valueProperty],
     (pattern, label, value) => StringUtils.fillIn(pattern, { label: label, value: value }),

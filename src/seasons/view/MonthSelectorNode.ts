@@ -40,7 +40,7 @@ const DAY_STEP = 1;
 
 export class MonthSelectorNode extends Node {
   public constructor(model: SeasonsModel, dateResponseProperty?: TReadOnlyProperty<string>) {
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const months = controls.months;
     const monthProps: TReadOnlyProperty<string>[] = [
       months.januaryStringProperty,

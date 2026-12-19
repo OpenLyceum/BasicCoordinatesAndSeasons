@@ -13,7 +13,7 @@ import BasicCoordinatesAndSeasonsHotkeyData from "../BasicCoordinatesAndSeasonsH
 
 export class SkySphereKeyboardHelpSection extends KeyboardHelpSection {
   public constructor() {
-    super(StringManager.getInstance().getControls().skySphereHelpHeadingStringProperty, [
+    super(StringManager.getInstance().getControlStrings().skySphereHelpHeadingStringProperty, [
       KeyboardHelpSectionRow.fromHotkeyData(BasicCoordinatesAndSeasonsHotkeyData.ROTATE_SKY, {
         icon: KeyboardHelpIconFactory.arrowKeysRowIcon(),
       }),

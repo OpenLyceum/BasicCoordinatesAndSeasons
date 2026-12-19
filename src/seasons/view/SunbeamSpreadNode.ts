@@ -30,7 +30,7 @@ export type SunbeamSpreadNodeOptions = { width: number; height: number };
 export class SunbeamSpreadNode extends Node {
   public constructor(model: SeasonsModel, options: SunbeamSpreadNodeOptions) {
     const { width, height } = options;
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const font = new PhetFont(CONTROL_FONT_SIZE);
 
     const cx = width / 2;

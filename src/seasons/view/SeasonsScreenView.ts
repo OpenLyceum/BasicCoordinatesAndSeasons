@@ -67,7 +67,7 @@ export class SeasonsScreenView extends ScreenView {
     );
     super(options);
 
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const a11y = StringManager.getInstance().getSeasonsA11yStrings();
     const font = new PhetFont(CONTROL_FONT_SIZE);
     const captionFont = new PhetFont({ size: CONTROL_FONT_SIZE - 1, style: "italic" });

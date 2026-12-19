@@ -37,7 +37,7 @@ const SUN_ARROW_LENGTH_RATIO = 0.62;
 
 export class SeasonsSphereNode extends Node {
   public constructor(projection: SkyProjection, model: SeasonsModel) {
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const offProperty = new Property(false);
 
     // Shared sphere, configured for the Seasons look: only the equator (grey) and

@@ -103,7 +103,7 @@ const makeFeatureLabel = (labelProperty: TReadOnlyProperty<string>): Text =>
 const createFeatureGeometry = (context: FlatMapWorldContext, vis: TerrestrialFeatureVisibility): Node => {
   const { width, height, lonToX, latToY } = context;
   const polarCircleLatitude = 90 - OBLIQUITY_DEGREES; // 66.6°
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
 
   // ── Meridians (constant longitude), a vertical grid ──
   const meridians = new Shape();
@@ -226,7 +226,7 @@ const createCities = (context: FlatMapWorldContext, showCitiesProperty: TReadOnl
       centerX: dotX,
       centerY: dotY,
     });
-    const label = new Text(StringManager.getInstance().getCityNameProperty(city.key), {
+    const label = new Text(StringManager.getInstance().getCityStrings()[`${city.key}StringProperty`], {
       font: CITY_LABEL_FONT,
       fill: BasicCoordinatesAndSeasonsColors.cityLabelColorProperty,
     });
@@ -303,7 +303,7 @@ export class TerrestrialMapNode extends Node {
     );
 
     // ── Fixed name labels (do not pan) ────────────────────────────────────────
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const latToY = (lat: number): number => ((90 - lat) / 180) * height;
     const polarCircleLatitude = 90 - OBLIQUITY_DEGREES;
 

@@ -32,7 +32,7 @@ const RAY_COUNT = 7;
 export class SunlightAngleNode extends Node {
   public constructor(model: SeasonsModel, options: SunlightAngleNodeOptions) {
     const { width, height } = options;
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const font = new PhetFont(CONTROL_FONT_SIZE);
 
     const groundLevel = roundSymmetric(height * 0.72);

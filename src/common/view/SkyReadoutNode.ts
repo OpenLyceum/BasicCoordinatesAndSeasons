@@ -26,7 +26,7 @@ const COORDINATE_DECIMAL_PLACES = 1;
 
 export class SkyReadoutNode extends VBox {
   public constructor(options: SkyReadoutNodeOptions) {
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const { raProperty, decProperty } = options;
 
     const raField = new EditableNumberFieldNode({

@@ -105,7 +105,7 @@ export class CelestialSphereNode extends Node {
     // The 0ʰ hour circle is grouped so a single visibility toggle hides it all.
     const hourCircleFront = solid(BasicCoordinatesAndSeasonsColors.accentColorProperty, 1.5);
     const hourCircleBack = dashed(BasicCoordinatesAndSeasonsColors.accentColorProperty, 1.5);
-    const hourCircleLabel = new Text(StringManager.getInstance().getControls().hourCircleZeroStringProperty, {
+    const hourCircleLabel = new Text(StringManager.getInstance().getControlStrings().hourCircleZeroStringProperty, {
       font: new PhetFont(12),
       fill: BasicCoordinatesAndSeasonsColors.accentColorProperty,
     });
@@ -116,7 +116,7 @@ export class CelestialSphereNode extends Node {
       new Circle(POLE_DOT_RADIUS, { fill: BasicCoordinatesAndSeasonsColors.cardinalLabelColorProperty });
     const ncpDot = poleDot();
     const scpDot = poleDot();
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const poleLabel = (label: TReadOnlyProperty<string>): Text =>
       new Text(label, { font: new PhetFont(12), fill: BasicCoordinatesAndSeasonsColors.cardinalLabelColorProperty });
     const ncpText = poleLabel(controls.northCelestialPoleAbbreviationStringProperty);
