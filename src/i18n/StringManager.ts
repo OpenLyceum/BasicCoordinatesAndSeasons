@@ -21,7 +21,6 @@
 
 import type { ReadOnlyProperty } from "scenerystack/axon";
 import { LocalizedString } from "scenerystack/chipper";
-import type { CityKey } from "../common/model/CityKey.js";
 import stringsEn from "./strings_en.json";
 import stringsEs from "./strings_es.json";
 import stringsFr from "./strings_fr.json";
@@ -124,8 +123,13 @@ export class StringManager {
    * common view stack ported from the sibling motion2 sim. Mirrors that sim's
    * top-level `controls` string group.
    */
-  public getControls() {
+  public getControlStrings() {
     return stringProperties.controls;
+  }
+
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
+    return stringProperties.a11y;
   }
 
   /**
@@ -135,8 +139,8 @@ export class StringManager {
     return stringProperties.preferences;
   }
 
-  /** Localized reference-city labels for the Terrestrial maps, keyed by {@link CityKey}. */
-  public getCityNameProperty(key: CityKey): ReadOnlyProperty<string> {
-    return stringProperties.cities[`${key}StringProperty`];
+  /** Localized reference-city labels for the Terrestrial maps; index with `${CityKey}StringProperty`. */
+  public getCityStrings() {
+    return stringProperties.cities;
   }
 }

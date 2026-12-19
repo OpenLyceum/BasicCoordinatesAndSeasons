@@ -219,7 +219,7 @@ const buildLandShape = (
  * with the localized hemisphere letters.
  */
 const createMeridianLabelProperty = (longitude: number): TReadOnlyProperty<string> => {
-  const controls = StringManager.getInstance().getControls();
+  const controls = StringManager.getInstance().getControlStrings();
   return new DerivedProperty(
     [
       controls.degreesPatternStringProperty,
@@ -263,7 +263,7 @@ export class FlatEarthMapNode extends Node {
     const { width, height, overlayFactory, coordinateIndicator } = options;
     const includeBaseGraticule = options.includeBaseGraticule ?? true;
     const includeBaseEquator = options.includeBaseEquator ?? true;
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
 
     const lonToX = (lon: number): number => ((lon + 180) / 360) * width;
     const latToY = (lat: number): number => ((90 - lat) / 180) * height;

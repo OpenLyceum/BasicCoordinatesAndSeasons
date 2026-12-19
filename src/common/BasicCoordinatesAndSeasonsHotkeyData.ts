@@ -23,7 +23,7 @@ const ARROW_KEYS = ["arrowLeft", "arrowRight", "arrowUp", "arrowDown"] as const;
 const ALT_ARROW_KEYS = ["alt+arrowLeft", "alt+arrowRight", "alt+arrowUp", "alt+arrowDown"] as const;
 
 const REPO_NAME = "basic-coordinates-and-seasons";
-const controls = StringManager.getInstance().getControls();
+const controls = StringManager.getInstance().getControlStrings();
 
 const BasicCoordinatesAndSeasonsHotkeyData = {
   /** Nudge a draggable marker (map/globe observer, sky-map star, orbiting Earth). */

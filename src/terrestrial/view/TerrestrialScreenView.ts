@@ -114,7 +114,7 @@ export class TerrestrialScreenView extends ScreenView {
     const { earthMapResolutionProperty } = options;
     super(options);
 
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const a11y = StringManager.getInstance().getTerrestrialA11yStrings();
 
     // Colored, on-map indicator labels (longitude = east/west, latitude = north/south).
@@ -252,7 +252,7 @@ export class TerrestrialScreenView extends ScreenView {
         observerAnchored: false,
         overlays: {
           cities: CITIES.map((city) => ({
-            name: StringManager.getInstance().getCityNameProperty(city.key),
+            name: StringManager.getInstance().getCityStrings()[`${city.key}StringProperty`],
             latitude: city.latitude,
             longitude: city.longitude,
           })),

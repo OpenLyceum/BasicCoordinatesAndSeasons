@@ -316,7 +316,7 @@ export class EarthGlobeNode extends Node {
         fill: BasicCoordinatesAndSeasonsColors.cardinalLabelColorProperty,
       });
 
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const polarCircleLat = 90 - OBLIQUITY_DEGREES;
     // Geographical-line labels: equator, tropics, and polar circles, each riding on
     // the front-facing point of its small circle.

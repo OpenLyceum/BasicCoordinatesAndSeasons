@@ -72,7 +72,7 @@ const shorePointToVector = (point: EarthShorePoint): Vector3 => {
 export class EarthFromSunNode extends Node {
   public constructor(model: SeasonsModel, options: EarthFromSunNodeOptions) {
     const r = options.radius;
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const projection = new SkyProjection({ center: Vector2.ZERO, radius: r });
 
     const disc = new Circle(r, {

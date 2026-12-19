@@ -14,7 +14,7 @@ import BasicCoordinatesAndSeasonsHotkeyData from "../BasicCoordinatesAndSeasonsH
 
 export class MoveMarkerKeyboardHelpSection extends KeyboardHelpSection {
   public constructor() {
-    super(StringManager.getInstance().getControls().markerHelpHeadingStringProperty, [
+    super(StringManager.getInstance().getControlStrings().markerHelpHeadingStringProperty, [
       KeyboardHelpSectionRow.fromHotkeyData(BasicCoordinatesAndSeasonsHotkeyData.MOVE_MARKER, {
         icon: KeyboardHelpIconFactory.arrowKeysRowIcon(),
       }),

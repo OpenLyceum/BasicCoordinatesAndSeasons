@@ -5,75 +5,6 @@
     "celestial": "Coordonnées célestes",
     "seasons": "Saisons"
   },
-  "a11y": {
-    "terrestrial": {
-      "screenSummary": {
-        "playArea": "La zone de jeu affiche une carte plane de la Terre et un globe. Un marqueur d'observateur déplaçable définit une latitude et une longitude, affichées sur les deux.",
-        "controlArea": "La zone de contrôle comporte des champs de latitude et de longitude et des interrupteurs pour le méridien de Greenwich, les méridiens, les parallèles de latitude, la ligne de changement de date, les lignes géographiques, les étiquettes des éléments et les villes, plus un bouton Tout réinitialiser.",
-        "interactionHint": "Déplacez l'observateur sur la carte ou le globe, ou saisissez une latitude ou une longitude, pour explorer les coordonnées de la Terre."
-      },
-      "currentDetailsPattern": "L'observateur est à {{latitude}}, {{longitude}}.",
-      "positionResponsePattern": "{{latitude}}, {{longitude}}",
-      "controls": {
-        "primeMeridian": "Afficher le méridien de Greenwich, le méridien à la longitude zéro degré",
-        "meridians": "Afficher une série de méridiens, lignes de longitude constante",
-        "parallels": "Afficher une série de parallèles de latitude, lignes de latitude constante",
-        "dateLine": "Afficher la ligne de changement de date",
-        "geographicalLines": "Afficher l'équateur, les tropiques, les cercles arctique et antarctique et les pôles",
-        "labels": "Étiqueter les éléments visibles de la carte avec leurs noms",
-        "showCities": "Étiqueter les villes de référence sur la carte",
-        "panWest": "Faire défiler la carte vers l'ouest",
-        "panEast": "Faire défiler la carte vers l'est",
-        "globeObserver": "Observateur sur le globe",
-        "globeObserverHelp": "Glissez le repère de l'observateur pour le déplacer, ou utilisez les touches fléchées pour ajuster sa latitude et sa longitude.",
-        "globeOrientation": "Orientation du globe",
-        "globeOrientationHelp": "Glissez le globe pour le faire pivoter, ou utilisez les touches fléchées. Maintenez Alt et glissez pour le faire tourner autour de l'axe vertical.",
-        "googleMaps": "Ouvrir la position actuelle dans Google Maps",
-        "useMyLocation": "Définir l'observateur sur ma position actuelle"
-      }
-    },
-    "celestial": {
-      "screenSummary": {
-        "playArea": "La zone de jeu affiche une carte du ciel plane et une sphère céleste. Une étoile déplaçable définit une ascension droite et une déclinaison, affichées sur les deux.",
-        "controlArea": "La zone de contrôle comporte des champs d'ascension droite et de déclinaison, des interrupteurs pour la grille, l'équateur céleste, l'écliptique, l'équateur galactique, les équinoxes et solstices, les pôles et les constellations du zodiaque, plus un sélecteur de format de coordonnées, des boutons de décalage de la carte et un bouton Tout réinitialiser.",
-        "interactionHint": "Déplacez l'étoile sur la carte ou la sphère, ou saisissez une ascension droite ou une déclinaison, pour explorer les coordonnées célestes."
-      },
-      "currentDetailsPattern": "L'étoile est à l'ascension droite {{ra}} heures et à la déclinaison {{dec}} degrés.",
-      "positionResponsePattern": "Ascension droite {{ra}} heures, déclinaison {{dec}} degrés",
-      "controls": {
-        "flatSkyMapStar": "Étoile de la carte du ciel",
-        "flatSkyMapStarHelp": "Déplacez ou utilisez les touches fléchées pour déplacer l'étoile. L'ascension droite augmente vers la gauche.",
-        "celestialSphere": "Sphère céleste",
-        "celestialSphereHelp": "Déplacez ou utilisez les touches fléchées pour faire pivoter la sphère.",
-        "guideStar": "Étoile guide",
-        "guideStarHelp": "Déplacez ou utilisez les touches fléchées pour déplacer l'ascension droite et la déclinaison de l'étoile.",
-        "shiftMapLeft": "Décaler la carte du ciel vers la gauche",
-        "shiftMapRight": "Décaler la carte du ciel vers la droite",
-        "rotateSphereLeft": "Faire pivoter la sphère céleste vers la gauche",
-        "rotateSphereRight": "Faire pivoter la sphère céleste vers la droite"
-      }
-    },
-    "seasons": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre la Terre en orbite autour du Soleil avec un axe incliné fixe, le Soleil parcourant l'écliptique sur une sphère céleste, un gros plan de la Terre avec son terminateur jour/nuit et un panneau de faisceau solaire.",
-        "controlArea": "La zone de contrôle comporte lecture/pause, une commande de latitude, des affichages de la date, de la déclinaison et de l'ascension droite du Soleil et de la hauteur du Soleil à midi, ainsi que des interrupteurs et un bouton Tout réinitialiser.",
-        "interactionHint": "Lancez l'animation ou déplacez la Terre sur son orbite, et changez la latitude, pour voir comment naissent les saisons."
-      },
-      "currentDetailsPattern": "Nous sommes le {{date}}. La déclinaison du Soleil est de {{declination}} degrés ; à la latitude {{latitude}} degrés, la hauteur du Soleil à midi est de {{altitude}} degrés.",
-      "dateResponsePattern": "Date {{date}}",
-      "latitudeResponsePattern": "Latitude {{latitude}}",
-      "controls": {
-        "earth": "La Terre sur son orbite",
-        "earthHelp": "Déplacez la Terre sur son orbite, ou utilisez les touches fléchées, pour changer la date."
-      }
-    },
-    "common": {
-      "cameraRotatedResponsePattern": "Vue tournée à {{azimuth}}° autour et {{elevation}}° vers le haut.",
-      "fieldAccessibleNamePattern": "{{label}}, {{value}}",
-      "fieldEditResponsePattern": "Saisie : {{value}}",
-      "fieldBlank": "vide"
-    }
-  },
   "controls": {
     "latitude": "Latitude",
     "unknownValue": "—",
@@ -179,12 +110,6 @@
     "rotateSphereAboutZenith": "Faire pivoter la sphère autour du zénith",
     "hourCircleZero": "0ʰ"
   },
-  "preferences": {
-    "title": "Simulation",
-    "earthMapResolution": "Détail de la carte terrestre",
-    "earthMapResolutionLow": "Faible (contour NAAP)",
-    "earthMapResolutionHigh": "Élevé (Natural Earth)"
-  },
   "cities": {
     "buenosAires": "Buenos Aires, Argentine",
     "lima": "Lima, Pérou",
@@ -206,5 +131,80 @@
     "moscow": "Moscou, Russie",
     "capeTown": "Le Cap, Afrique du Sud",
     "mcMurdo": "Station McMurdo"
+  },
+  "a11y": {
+    "terrestrial": {
+      "screenSummary": {
+        "playArea": "La zone de jeu affiche une carte plane de la Terre et un globe. Un marqueur d'observateur déplaçable définit une latitude et une longitude, affichées sur les deux.",
+        "controlArea": "La zone de contrôle comporte des champs de latitude et de longitude et des interrupteurs pour le méridien de Greenwich, les méridiens, les parallèles de latitude, la ligne de changement de date, les lignes géographiques, les étiquettes des éléments et les villes, plus un bouton Tout réinitialiser.",
+        "interactionHint": "Déplacez l'observateur sur la carte ou le globe, ou saisissez une latitude ou une longitude, pour explorer les coordonnées de la Terre."
+      },
+      "currentDetailsPattern": "L'observateur est à {{latitude}}, {{longitude}}.",
+      "positionResponsePattern": "{{latitude}}, {{longitude}}",
+      "controls": {
+        "primeMeridian": "Afficher le méridien de Greenwich, le méridien à la longitude zéro degré",
+        "meridians": "Afficher une série de méridiens, lignes de longitude constante",
+        "parallels": "Afficher une série de parallèles de latitude, lignes de latitude constante",
+        "dateLine": "Afficher la ligne de changement de date",
+        "geographicalLines": "Afficher l'équateur, les tropiques, les cercles arctique et antarctique et les pôles",
+        "labels": "Étiqueter les éléments visibles de la carte avec leurs noms",
+        "showCities": "Étiqueter les villes de référence sur la carte",
+        "panWest": "Faire défiler la carte vers l'ouest",
+        "panEast": "Faire défiler la carte vers l'est",
+        "globeObserver": "Observateur sur le globe",
+        "globeObserverHelp": "Glissez le repère de l'observateur pour le déplacer, ou utilisez les touches fléchées pour ajuster sa latitude et sa longitude.",
+        "globeOrientation": "Orientation du globe",
+        "globeOrientationHelp": "Glissez le globe pour le faire pivoter, ou utilisez les touches fléchées. Maintenez Alt et glissez pour le faire tourner autour de l'axe vertical.",
+        "googleMaps": "Ouvrir la position actuelle dans Google Maps",
+        "useMyLocation": "Définir l'observateur sur ma position actuelle"
+      }
+    },
+    "celestial": {
+      "screenSummary": {
+        "playArea": "La zone de jeu affiche une carte du ciel plane et une sphère céleste. Une étoile déplaçable définit une ascension droite et une déclinaison, affichées sur les deux.",
+        "controlArea": "La zone de contrôle comporte des champs d'ascension droite et de déclinaison, des interrupteurs pour la grille, l'équateur céleste, l'écliptique, l'équateur galactique, les équinoxes et solstices, les pôles et les constellations du zodiaque, plus un sélecteur de format de coordonnées, des boutons de décalage de la carte et un bouton Tout réinitialiser.",
+        "interactionHint": "Déplacez l'étoile sur la carte ou la sphère, ou saisissez une ascension droite ou une déclinaison, pour explorer les coordonnées célestes."
+      },
+      "currentDetailsPattern": "L'étoile est à l'ascension droite {{ra}} heures et à la déclinaison {{dec}} degrés.",
+      "positionResponsePattern": "Ascension droite {{ra}} heures, déclinaison {{dec}} degrés",
+      "controls": {
+        "flatSkyMapStar": "Étoile de la carte du ciel",
+        "flatSkyMapStarHelp": "Déplacez ou utilisez les touches fléchées pour déplacer l'étoile. L'ascension droite augmente vers la gauche.",
+        "celestialSphere": "Sphère céleste",
+        "celestialSphereHelp": "Déplacez ou utilisez les touches fléchées pour faire pivoter la sphère.",
+        "guideStar": "Étoile guide",
+        "guideStarHelp": "Déplacez ou utilisez les touches fléchées pour déplacer l'ascension droite et la déclinaison de l'étoile.",
+        "shiftMapLeft": "Décaler la carte du ciel vers la gauche",
+        "shiftMapRight": "Décaler la carte du ciel vers la droite",
+        "rotateSphereLeft": "Faire pivoter la sphère céleste vers la gauche",
+        "rotateSphereRight": "Faire pivoter la sphère céleste vers la droite"
+      }
+    },
+    "seasons": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre la Terre en orbite autour du Soleil avec un axe incliné fixe, le Soleil parcourant l'écliptique sur une sphère céleste, un gros plan de la Terre avec son terminateur jour/nuit et un panneau de faisceau solaire.",
+        "controlArea": "La zone de contrôle comporte lecture/pause, une commande de latitude, des affichages de la date, de la déclinaison et de l'ascension droite du Soleil et de la hauteur du Soleil à midi, ainsi que des interrupteurs et un bouton Tout réinitialiser.",
+        "interactionHint": "Lancez l'animation ou déplacez la Terre sur son orbite, et changez la latitude, pour voir comment naissent les saisons."
+      },
+      "currentDetailsPattern": "Nous sommes le {{date}}. La déclinaison du Soleil est de {{declination}} degrés ; à la latitude {{latitude}} degrés, la hauteur du Soleil à midi est de {{altitude}} degrés.",
+      "dateResponsePattern": "Date {{date}}",
+      "latitudeResponsePattern": "Latitude {{latitude}}",
+      "controls": {
+        "earth": "La Terre sur son orbite",
+        "earthHelp": "Déplacez la Terre sur son orbite, ou utilisez les touches fléchées, pour changer la date."
+      }
+    },
+    "common": {
+      "cameraRotatedResponsePattern": "Vue tournée à {{azimuth}}° autour et {{elevation}}° vers le haut.",
+      "fieldAccessibleNamePattern": "{{label}}, {{value}}",
+      "fieldEditResponsePattern": "Saisie : {{value}}",
+      "fieldBlank": "vide"
+    }
+  },
+  "preferences": {
+    "title": "Simulation",
+    "earthMapResolution": "Détail de la carte terrestre",
+    "earthMapResolutionLow": "Faible (contour NAAP)",
+    "earthMapResolutionHigh": "Élevé (Natural Earth)"
   }
 }

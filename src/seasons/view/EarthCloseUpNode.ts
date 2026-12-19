@@ -129,7 +129,7 @@ export class EarthCloseUpNode extends Node {
     // Reference-circle labels (equator, tropics, polar circles, poles), toggled by
     // the earth-view "labels" checkbox and pinned to the sunward side of each
     // tilted parallel so they ride along as the Sun's declination changes.
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const labelFont = new PhetFont(9);
     const labelColor = BasicCoordinatesAndSeasonsColors.cardinalLabelColorProperty;
     const makeLabel = (property: TReadOnlyProperty<string>): Text =>

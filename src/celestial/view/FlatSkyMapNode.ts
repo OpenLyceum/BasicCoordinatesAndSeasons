@@ -155,7 +155,7 @@ export class FlatSkyMapNode extends Node {
     const decTickLabels = new Node();
     for (let dec = -60; dec <= 60; dec += DEC_GRID_STEP_DEG) {
       const label = new Text(
-        new PatternStringProperty(StringManager.getInstance().getControls().degreesPatternStringProperty, {
+        new PatternStringProperty(StringManager.getInstance().getControlStrings().degreesPatternStringProperty, {
           value: dec,
         }),
         { font: tickFont, fill: BasicCoordinatesAndSeasonsColors.textColorProperty },
@@ -167,7 +167,7 @@ export class FlatSkyMapNode extends Node {
 
     const markerFont = new PhetFont(10);
     const markerColor = BasicCoordinatesAndSeasonsColors.textColorProperty;
-    const markerStrings = StringManager.getInstance().getControls();
+    const markerStrings = StringManager.getInstance().getControlStrings();
     const markers: Array<{ ra: number; label: TReadOnlyProperty<string> }> = [
       { ra: 0, label: markerStrings.vernalEquinoxAbbreviationStringProperty },
       { ra: 6, label: markerStrings.summerSolsticeAbbreviationStringProperty },
@@ -284,7 +284,7 @@ export class FlatSkyMapNode extends Node {
       const node = new Node();
       for (let ra = 0; ra < 24; ra += RA_GRID_STEP_HOURS) {
         const label = new Text(
-          new PatternStringProperty(StringManager.getInstance().getControls().hoursPatternStringProperty, {
+          new PatternStringProperty(StringManager.getInstance().getControlStrings().hoursPatternStringProperty, {
             value: ra,
           }),
           { font: tickFont, fill: BasicCoordinatesAndSeasonsColors.textColorProperty },
@@ -325,7 +325,7 @@ export class FlatSkyMapNode extends Node {
 
     // ── Coordinate indicator (α along the equator from 0ʰ, δ along the star's
     //    meridian) with numeric value pills; shared with the flat Earth map. ──
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const raLabelProperty = new DerivedProperty(
       [
         raProperty,

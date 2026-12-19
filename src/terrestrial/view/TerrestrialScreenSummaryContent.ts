@@ -15,7 +15,7 @@ import type { TerrestrialModel } from "../model/TerrestrialModel.js";
 export class TerrestrialScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: TerrestrialModel) {
     const a11y = StringManager.getInstance().getTerrestrialA11yStrings();
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
 
     const latitudeReadoutProperty = new DerivedProperty(
       [model.latitudeProperty, controls.northStringProperty, controls.southStringProperty],

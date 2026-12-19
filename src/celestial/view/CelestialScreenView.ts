@@ -65,7 +65,7 @@ export class CelestialScreenView extends ScreenView {
     );
     super(options);
 
-    const controls = StringManager.getInstance().getControls();
+    const controls = StringManager.getInstance().getControlStrings();
     const a11y = StringManager.getInstance().getCelestialA11yStrings();
 
     this.addChild(
