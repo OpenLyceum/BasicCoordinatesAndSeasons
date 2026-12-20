@@ -1,8 +1,7 @@
-# Model - Basic Coordinates and Seasons
+# Basic Coordinates and Seasons — Model
 
-This document describes the model (the underlying physics, math, and behavior) for the simulation,
-in terms appropriate for an educator. It is the companion to
-[implementation-notes.md](./implementation-notes.md), which targets developers.
+The same spherical geometry locates an observer, a star and the overhead Sun.
+See [implementation notes](implementation-notes.md) for the projections and catalog.
 
 ## Overview
 
@@ -39,94 +38,59 @@ Seasons screen advances a date while playing.
 | Declination | δ | degrees | −90° – +90° |
 | Axial tilt (obliquity) | ε | degrees | 23.4° (fixed) |
 | Sun's ecliptic longitude | λ☉ | degrees | 0° – 360° (0° = March equinox) |
-| Day of year | — | days | 1 – 365.24 (derived on Seasons screen) |
+| Day of year | — | days | 1 ≤ day < 366.24 (continuous orbital day) |
 | Noon Sun altitude | h | degrees | can be &lt; 0 (polar night) |
 
-Coordinate readouts can be shown in decimal degrees or sexagesimal (degrees, minutes, seconds).
+Coordinate readouts can be shown in decimal form or to whole minutes (hours and minutes for right ascension, degrees and arcminutes for angles).
 
 ## Governing equations (Seasons screen)
 
-The Seasons physics live in `src/common/SunPosition.ts` and are unit-tested. Terrestrial and Celestial
-screens have no governing ODEs — only spherical geometry for map and sphere views.
-
-**Sun's declination through the year:**
+Project the Sun's direction onto the equatorial frame. With angles in degrees,
+divide the wrapped right ascension angle by 15 to obtain hours.
 
 ```
 sin δ☉ = sin ε · sin λ☉
+α☉ (hours) = (atan2(sin λ☉ · cos ε, cos λ☉) mod 360°) / 15°
 ```
 
-**Sun's right ascension** (normalized to [0 h, 24 h)):
-
-```
-α☉ = atan2(sin λ☉ · cos ε, cos λ☉)
-```
-
-**Noon solar altitude** at latitude φ (magnitude formula used in readouts):
+The Sun reaches its highest altitude at local noon. The absolute difference
+accounts for transits on either side of the zenith.
 
 ```
 h = 90° − |φ − δ☉|
 ```
 
-**Circular orbit mapping** (NAAP convention):
+The circular orbit advances uniformly. On orbital day *d* the longitude is
+λ☉ = 360° × (d − 79.25) / 365.24, wrapped to one turn. Day 1 starts January 1.
+At normal speed the model advances 5 days per real second, at slow speed one third as fast.
 
-```
-λ☉ = 360° · (dayOfYear − MARCH_EQUINOX_DAY) / DAYS_PER_YEAR
-```
+## Reading the displays
 
-with `MARCH_EQUINOX_DAY = 79.25`, `DAYS_PER_YEAR = 365.24`, `ε = 23.4°`. The canonical model state is
-λ☉; month/day and day-of-year are derived from it.
-
-**Animation:** while playing, λ☉ advances at `(360 / DAYS_PER_YEAR) × 5 × timeSpeed × dt` degrees per
-real second at normal speed — about **5 simulated days per real second**. Slow speed is one-third of
-that rate.
-
-## Initial conditions and NAAP differences
-
-| Screen | Quantity | This sim (reset default) | NAAP Flash notes |
-|---|---|---|---|
-| Terrestrial | Location | 40.8° N, 96.7° W (Lincoln, NE) | Same |
-| Terrestrial | Map center | 0° (Greenwich centered) | — |
-| Celestial | Guide star | α = 8 h, δ = +30° | Flat map used 8.5 h / +35°; sphere used 8 h / +60° — port uses a compromise |
-| Celestial | Flat map RA offset | 16.5 h | Matches NAAP flat map |
-| Seasons | Start date | day-of-year **41** (≈ Feb 10) | NAAP used day **40** (same calendar date, different indexing) |
-| Seasons | Observer latitude | **40.8° N** | NAAP used **10° N** — intentional divergence (shared default with Terrestrial) |
-| All | Obliquity | **23.4°** | Flash code; student guide prose often says 23.5° |
-
-## Screen-by-screen behavior
-
-### Terrestrial Coordinates
-
-Students drag an observer on the flat map or globe; longitude and latitude update together. Overlays
-(meridians every 30°, prime meridian, date line, geographical lines, city markers) are independent
-toggles. There is no simulated clock or seasonal change.
-
-### Celestial Coordinates
-
-Students position a guide star with RA/Dec sliders or by dragging on the flat map or sphere. The flat
-map supports panning in RA via an offset control. Grid, equator, ecliptic, galactic equator, equinox/
-solstice markers, and pole labels are optional overlays.
-
-### Seasons
-
-Students scrub λ☉ or use month/day controls, change observer latitude, and switch among orbit view,
-celestial-sphere view, Earth side/sun-facing close-ups, and sunbeam angle or spread panels. The
-**subsolar point** latitude equals δ☉. Readouts show δ☉, α☉, noon altitude, and calendar date. The
-sim does **not** compute daylight duration — only noon altitude and geometric sunbeam diagrams.
+- **Terrestrial Coordinates** starts at Lincoln (40.8° N, 96.7° W), with Greenwich
+  at map center. Dragging the observer changes the coordinates. Panning changes the map center.
+- **Celestial Coordinates** starts at α = 8 h, δ = +30°, with a 16.5 h map offset.
+  The marker on the sphere and the marker on the map always identify the same direction.
+- **Seasons** starts on day 41 (February 10) at 40.8° N with the orbit, side view and
+  beam angle showing. The subsolar latitude equals δ☉. At this observer's latitude the
+  June and December solstice noon altitudes are 72.6° and 25.8° respectively.
+  In the spread view a beam of radius *r* makes an ellipse with semiaxes *r* and
+  *r*/sin *h*. The drawing caps its length near the horizon and hides it for *h* ≤ 0°.
+  It illustrates illumination per unit area without computing day length or temperature.
 
 ## Simplifications and assumptions
 
 - **Circular Earth orbit** (NAAP same); no equation of time, precession, nutation, atmospheric
   refraction, twilight bands, or leap years in the calendar display (month lengths use a fixed
-  non-leap 365-day table while orbital math uses 365.24 days/year).
+  non-leap 365-day table while orbital math uses 365.24 days/year. Flooring and wrapping the day places the extra 0.24 day on January 1).
 - **Fixed obliquity** ε = 23.4°.
 - **Celestial sphere at infinite distance**; bright-star positions are fixed (`BrightStarCatalog`).
-- **Horizon / alt-az transforms** are implemented in shared code for possible future use but are not
-  wired to any screen in this sim (see sibling sim **RotatingSky**).
-- Earth map detail can be low-resolution (NAAP outline) or high-resolution (Natural Earth) via
-  Preferences; default is **high**.
+- Coastlines are visual guides. High detail uses Natural Earth 1:110 million land
+  polygons by default. Low detail uses the NAAP globe outlines.
 
 ## References
 
-- NAAP "Basic Coordinates and Seasons" lab: https://astro.unl.edu/naap/motion1/motion1.html
-- NAAP student guide: `naap_motion1_sg.pdf`
-- Sibling sim **RotatingSky** (motion2) — shared sky-engine lineage (`SkyProjection`, horizon math)
+- [NAAP Basic Coordinates and Seasons](https://astro.unl.edu/naap/motion1/motion1.html)
+  and the [UNL Flash sources](https://github.com/astroUNL/flash-animations/tree/79f31b77d222bd08a3b99ef57fb1f6f5da7b31c1).
+  The sky map supplies 4,103 stars through visual magnitude 5.8. The
+  [catalog notes](implementation-notes.md#catalog-and-maps) describe how to rebuild the snapshot.
+- [Natural Earth land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
