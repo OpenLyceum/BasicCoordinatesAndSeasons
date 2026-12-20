@@ -78,4 +78,5 @@ Each screen registers its own `*ScreenSummaryContent` (live `currentDetailsConte
 
 ## Compliance carve-outs
 
-None.
+- `biome.json`: the generated `EarthShoreDataHigh.ts`, `EarthShoreDataLow.ts` and `BrightStarCatalog.ts` are not formatted and skip `noApproximativeNumericConstant`; they are machine-written data whose coordinates can resemble constants such as π.
+- `generate:bright-star-catalog`: regenerates `BrightStarCatalog.ts` from the decompiled `skyMap028.swf` ActionScript (`scripts/generate-bright-star-catalog.ts`).
