@@ -2,8 +2,9 @@
  * SunPosition.ts
  *
  * Pure solar-position math for the Seasons screen — the heart of this sim's new
- * physics. A circular orbit (one orbit = one year, no equation of time, no
- * precession/refraction) with a fixed obliquity ε. All angles are in degrees,
+ * physics. One orbit = one year, with a fixed obliquity ε and no precession or
+ * refraction. The Sun's longitude follows the date through the first-order
+ * equation of centre, so the solstices and equinoxes fall on their usual dates. All angles are in degrees,
  * right ascension in hours; no scenery/model dependencies, so it is trivially
  * unit-testable (see tests/SunPosition.test.ts).
  *
@@ -12,18 +13,29 @@
  *   - sin δ☉ = sin ε · sin λ☉
  *   - α☉ = atan2(sin λ☉ · cos ε, cos λ☉)
  *   - noon altitude h = 90° − |φ − δ☉|
- *   - λ☉ = 360° · (dayOfYear − MARCH_EQUINOX_DAY) / DAYS_PER_YEAR
+ *   - λ☉ = m + 2e · (sin(m + M₀) − sin M₀), with m = 360° · (dayOfYear − MARCH_EQUINOX_DAY) / DAYS_PER_YEAR
+ *     and M₀ the mean anomaly at the March equinox
  */
 
+import { roundSymmetric } from "scenerystack/dot";
 import { DAYS_PER_YEAR, OBLIQUITY_DEGREES } from "../BasicCoordinatesAndSeasonsConstants.js";
 import { degToRad, normalizeDegrees, normalizeHours, radiansToHours, radToDeg } from "./SkyCoordinates.js";
 
 /**
  * Day-of-year (non-leap, 1-based) of the March (vernal) equinox, where the Sun's
- * ecliptic longitude λ☉ = 0. ≈ March 20.
+ * ecliptic longitude λ☉ = 0. March 20, the average over common years.
  * @internal Exported for unit tests; not part of the application API.
  */
-export const MARCH_EQUINOX_DAY = 79.25;
+export const MARCH_EQUINOX_DAY = 79.6;
+
+/** Day-of-year of perihelion, when Earth moves fastest. January 3. */
+const PERIHELION_DAY = 3.7;
+
+/** Amplitude of the equation of centre, 2e in degrees, for eccentricity e = 0.0167. */
+const EQUATION_OF_CENTER_DEGREES = radToDeg(2 * 0.0167);
+
+/** Enough passes for {@link dayOfYearForEclipticLongitude} to reach double precision. */
+const INVERSE_ITERATIONS = 12;
 
 /** Non-leap-year month lengths; sums to 365. */
 const MONTH_LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
@@ -56,22 +68,40 @@ export function noonSunAltitudeDeg(latitudeDeg: number, declinationDeg: number):
   return 90 - Math.abs(latitudeDeg - declinationDeg);
 }
 
+/** First-order equation of centre (°) at a mean angle past the March equinox, zero at the equinox itself. */
+function equationOfCenterDeg(meanAngleDeg: number): number {
+  const anomalyAtEquinox = (360 * (MARCH_EQUINOX_DAY - PERIHELION_DAY)) / DAYS_PER_YEAR;
+  return (
+    EQUATION_OF_CENTER_DEGREES *
+    (Math.sin(degToRad(meanAngleDeg + anomalyAtEquinox)) - Math.sin(degToRad(anomalyAtEquinox)))
+  );
+}
+
 /**
- * Ecliptic longitude λ☉ (degrees, [0, 360)) for a given day-of-year on the
- * circular-orbit model. λ☉ = 0 at MARCH_EQUINOX_DAY.
+ * Ecliptic longitude λ☉ (degrees, [0, 360)) for a given day-of-year: uniform
+ * motion plus the equation of centre. λ☉ = 0 at MARCH_EQUINOX_DAY.
  */
 export function eclipticLongitudeForDayOfYear(dayOfYear: number): number {
-  return normalizeDegrees((360 * (dayOfYear - MARCH_EQUINOX_DAY)) / DAYS_PER_YEAR);
+  const meanAngle = (360 * (dayOfYear - MARCH_EQUINOX_DAY)) / DAYS_PER_YEAR;
+  return normalizeDegrees(meanAngle + equationOfCenterDeg(meanAngle));
 }
 
 /**
  * Inverse of {@link eclipticLongitudeForDayOfYear}: the day-of-year (wrapped into
- * [1, 1 + DAYS_PER_YEAR)) at which the Sun has ecliptic longitude λ☉. The pair is
- * an exact modular inverse, so a day → longitude → day round-trip returns the day.
+ * [1, 1 + DAYS_PER_YEAR)) at which the Sun has ecliptic longitude λ☉. Rounded to
+ * 1e-9 day so that a whole day survives the round trip exactly; otherwise floating
+ * point could put it just before midnight, on the previous calendar date.
  */
 export function dayOfYearForEclipticLongitude(lambdaDeg: number): number {
-  const raw = MARCH_EQUINOX_DAY + (normalizeDegrees(lambdaDeg) * DAYS_PER_YEAR) / 360;
-  return ((((raw - 1) % DAYS_PER_YEAR) + DAYS_PER_YEAR) % DAYS_PER_YEAR) + 1;
+  const lambda = normalizeDegrees(lambdaDeg);
+  // Fixed-point iteration; each pass shrinks the error by a factor of about 30.
+  let meanAngle = lambda;
+  for (let i = 0; i < INVERSE_ITERATIONS; i++) {
+    meanAngle = lambda - equationOfCenterDeg(meanAngle);
+  }
+  const daysSinceJanuary1 = MARCH_EQUINOX_DAY - 1 + (meanAngle * DAYS_PER_YEAR) / 360;
+  const wrapped = roundSymmetric((daysSinceJanuary1 % DAYS_PER_YEAR) * 1e9) / 1e9;
+  return (wrapped >= DAYS_PER_YEAR ? 0 : wrapped) + 1;
 }
 
 /**

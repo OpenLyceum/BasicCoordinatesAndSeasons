@@ -7,7 +7,6 @@
   },
   "controls": {
     "latitude": "Latitude",
-    "unknownValue": "—",
     "fieldLabelPattern": "{{label}}:",
     "longitude": "Longitude",
     "rightAscensionLong": "right ascension",
@@ -34,13 +33,13 @@
     "west": "W",
     "starPosition": "Star Position",
     "displayOptions": "Display Options",
-    "showConstellations": "Zodiac constellations",
+    "showConstellations": "Zodiac constellations (map)",
     "showGrid": "Grid",
     "showCelestialEquator": "Celestial equator",
     "showEcliptic": "Ecliptic",
     "showGalacticEquator": "Galactic equator",
     "showEquinoxesAndSolstices": "Equinoxes and solstices",
-    "showCelestialPoles": "Celestial poles",
+    "showCelestialPoles": "Celestial poles (sphere)",
     "shiftMapLeft": "Shift map left",
     "shiftMapRight": "Shift map right",
     "date": "Date",
@@ -51,7 +50,8 @@
     "celestialSphere": "Celestial sphere",
     "dragPerspectiveHint": "click and drag to change perspective",
     "dragEarthHint": "click and drag Earth to change its position on the orbital path",
-    "dragLatitudeHint": "the red latitude circle marks the observer's latitude",
+    "dragObserverHint": "drag the figure to change the observer's latitude",
+    "dragLatitudeCircleHint": "drag the red circle to change the observer's latitude",
     "observerLatitude": "Observer's latitude",
     "sunAltitude": "Sun's altitude",
     "viewFromSun": "View from Sun",
@@ -93,6 +93,20 @@
       "october": "October",
       "november": "November",
       "december": "December"
+    },
+    "monthAbbreviations": {
+      "january": "Jan",
+      "february": "Feb",
+      "march": "Mar",
+      "april": "Apr",
+      "may": "May",
+      "june": "Jun",
+      "july": "Jul",
+      "august": "Aug",
+      "september": "Sep",
+      "october": "Oct",
+      "november": "Nov",
+      "december": "Dec"
     },
     "labelValuePattern": "{{label}}: {{value}}",
     "degreesPattern": "{{value}}°",
@@ -151,6 +165,8 @@
         "showCities": "Label reference cities on the map",
         "panWest": "Pan the map west",
         "panEast": "Pan the map east",
+        "rotateGlobeLeft": "Rotate the globe left",
+        "rotateGlobeRight": "Rotate the globe right",
         "globeObserver": "Globe observer",
         "globeObserverHelp": "Drag the observer marker to move it, or use the arrow keys to nudge its latitude and longitude.",
         "globeOrientation": "Globe orientation",
@@ -191,14 +207,15 @@
       "latitudeResponsePattern": "Latitude {{latitude}}",
       "controls": {
         "earth": "Earth on its orbit",
-        "earthHelp": "Drag Earth around its orbit, or use the arrow keys, to change the date."
+        "earthHelp": "Drag Earth around its orbit, or use the arrow keys, to change the date.",
+        "celestialSphere": "Celestial sphere",
+        "celestialSphereHelp": "Drag or use the arrow keys to rotate the sphere.",
+        "observerFigureHelp": "Drag the figure, or use the arrow keys, to change the observer's latitude.",
+        "latitudeCircleHelp": "Drag the red latitude circle, or use the arrow keys, to change the observer's latitude."
       }
     },
     "common": {
-      "cameraRotatedResponsePattern": "View turned to {{azimuth}}° around and {{elevation}}° up.",
-      "fieldAccessibleNamePattern": "{{label}}, {{value}}",
-      "fieldEditResponsePattern": "Editing {{value}}",
-      "fieldBlank": "blank"
+      "cameraRotatedResponsePattern": "View turned to {{azimuth}}° around and {{elevation}}° up."
     }
   },
   "preferences": {

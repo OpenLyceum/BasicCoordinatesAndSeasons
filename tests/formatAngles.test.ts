@@ -3,7 +3,13 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { formatLatitude, formatLatitudeDMS, formatLongitude, formatLongitudeDMS } from "../src/common/formatAngles.js";
+import {
+  formatHours,
+  formatLatitude,
+  formatLatitudeDMS,
+  formatLongitude,
+  formatLongitudeDMS,
+} from "../src/common/formatAngles.js";
 
 describe("formatLatitude", () => {
   it("uses N/S hemisphere letters with a positive magnitude", () => {
@@ -58,5 +64,14 @@ describe("formatLongitudeDMS", () => {
 
   it("supports a localized west letter", () => {
     expect(formatLongitudeDMS(-96.6667, { north: "N", south: "S", east: "E", west: "O" })).toBe("96° 40′ O");
+  });
+});
+
+describe("formatHours", () => {
+  it("wraps after rounding, so right ascension never reads 24.0", () => {
+    expect(formatHours(23.97)).toBe("0.0");
+    expect(formatHours(23.94)).toBe("23.9");
+    expect(formatHours(0)).toBe("0.0");
+    expect(formatHours(6.46)).toBe("6.5");
   });
 });

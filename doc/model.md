@@ -60,9 +60,18 @@ accounts for transits on either side of the zenith.
 h = 90° − |φ − δ☉|
 ```
 
-The circular orbit advances uniformly. On orbital day *d* the longitude is
-λ☉ = 360° × (d − 79.25) / 365.24, wrapped to one turn. Day 1 starts January 1.
+The date sets the Sun's longitude through the first-order equation of centre. On orbital day *d*,
+
+```
+m = 360° × (d − 79.6) / 365.24
+λ☉ = m + 1.91° × (sin(m + M₀) − sin M₀)
+```
+
+wrapped to one turn. Day 1 starts January 1, day 79.6 is the March equinox, and M₀ = 74.8° is the
+mean anomaly there (perihelion on day 3.7, eccentricity 0.0167). The seasons then have their unequal
+lengths, with the solstices and equinoxes on March 20, June 21, September 22 and December 21.
 At normal speed the model advances 5 days per real second, at slow speed one third as fast.
+The step button moves one day.
 
 ## Reading the displays
 
@@ -79,7 +88,8 @@ At normal speed the model advances 5 days per real second, at slow speed one thi
 
 ## Simplifications and assumptions
 
-- **Circular Earth orbit** (NAAP same); no equation of time, precession, nutation, atmospheric
+- **Orbit drawn as a circle** (NAAP same). The eccentricity enters only through the dates above, not the
+  Earth–Sun distance. No equation of time, precession, nutation, atmospheric
   refraction, twilight bands, or leap years in the calendar display (month lengths use a fixed
   non-leap 365-day table while orbital math uses 365.24 days/year. Flooring and wrapping the day places the extra 0.24 day on January 1).
 - **Fixed obliquity** ε = 23.4°.

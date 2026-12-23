@@ -15,7 +15,7 @@ import { Shape } from "scenerystack/kite";
 import { Circle, DragListener, KeyboardListener, Node, Path, Text } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import BasicCoordinatesAndSeasonsColors from "../../BasicCoordinatesAndSeasonsColors.js";
-import { CONTROL_FONT_SIZE, OBLIQUITY_DEGREES } from "../../BasicCoordinatesAndSeasonsConstants.js";
+import { CONTROL_FONT_SIZE } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import BasicCoordinatesAndSeasonsHotkeyData from "../../common/BasicCoordinatesAndSeasonsHotkeyData.js";
 import { type EarthShorePoint, getEarthShorePolygons } from "../../common/model/EarthShoreData.js";
 import { degToRad, normalizeDegrees, radToDeg } from "../../common/SkyCoordinates.js";
@@ -23,6 +23,7 @@ import { SkyProjection } from "../../common/SkyProjection.js";
 import { addFrontHemisphereSphericalPolygon } from "../../common/view/skyGraphics.js";
 import { speakValueOnFocus } from "../../common/view/speakValueOnFocus.js";
 import type { SeasonsModel } from "../model/SeasonsModel.js";
+import { ORBIT_AXIS_ROTATION, orbitPosition, sunLongitudeFromOrbitPoint } from "./seasonsViewGeometry.js";
 
 export type OrbitViewNodeOptions = {
   radius: number;
@@ -60,13 +61,7 @@ export class OrbitViewNode extends Node {
     const radius = options.radius;
     const k = options.foreshorten ?? 0.42;
 
-    // Earth's heliocentric longitude is opposite the Sun's geocentric one. Screen
-    // angle φ: +x right, +y up. Earth at (R cosφ, −R k sinφ).
-    const earthScreenAngleDeg = (lambdaDeg: number): number => lambdaDeg + 180;
-    const earthPosition = (lambdaDeg: number): Vector2 => {
-      const phi = degToRad(earthScreenAngleDeg(lambdaDeg));
-      return new Vector2(radius * Math.cos(phi), -radius * k * Math.sin(phi));
-    };
+    const earthPosition = (lambdaDeg: number): Vector2 => orbitPosition(lambdaDeg, radius, k);
 
     const orbitPath = new Path(Shape.ellipse(0, 0, radius, radius * k, 0), {
       stroke: BasicCoordinatesAndSeasonsColors.orbitPathColorProperty,
@@ -102,9 +97,8 @@ export class OrbitViewNode extends Node {
     // Earth: a small textured globe (ocean + continents) with a tilted N (red) /
     // S (blue) axis, fixed in space. The globe is drawn pole-up in a local
     // orthographic projection, then the whole node is leaned by the obliquity so
-    // its axis points 23.4° off vertical (toward +x), matching the NAAP orbit view.
-    const tilt = degToRad(OBLIQUITY_DEGREES);
-
+    // its axis points 23.4° off vertical (toward +x), toward the Sun
+    // when Earth is on the left (June) and away from it on the right (December).
     const ocean = new Circle(EARTH_RADIUS, {
       fill: BasicCoordinatesAndSeasonsColors.earthOceanColorProperty,
       stroke: BasicCoordinatesAndSeasonsColors.cardinalLabelColorProperty,
@@ -145,7 +139,7 @@ export class OrbitViewNode extends Node {
       stroke: BasicCoordinatesAndSeasonsColors.earthSouthAxisColorProperty,
       lineWidth: 2,
     });
-    const tiltedGlobe = new Node({ children: [southAxis, ocean, land, northAxis], rotation: tilt });
+    const tiltedGlobe = new Node({ children: [southAxis, ocean, land, northAxis], rotation: ORBIT_AXIS_ROTATION });
 
     // Day/night shade: the globe half facing away from the Sun (at the orbit centre).
     // The Sun sits at screen centre, so the lit face always points inward and the
@@ -186,10 +180,7 @@ export class OrbitViewNode extends Node {
 
     const setLongitudeFromPoint = (globalPoint: Vector2): void => {
       const local = this.globalToLocalPoint(globalPoint);
-      // Screen angle φ (with +y up): undo the foreshortening first, since Earth sits
-      // at (R cosφ, −R k sinφ); then φ = atan2(−y / k, x) and Earth angle = λ + 180.
-      const phiDeg = normalizeDegrees((Math.atan2(-local.y / k, local.x) * 180) / Math.PI);
-      model.sunEclipticLongitudeProperty.value = normalizeDegrees(phiDeg - 180);
+      model.sunEclipticLongitudeProperty.value = sunLongitudeFromOrbitPoint(local, k);
     };
 
     earth.addInputListener(

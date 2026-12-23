@@ -69,9 +69,18 @@ describe("day ↔ ecliptic longitude", () => {
     }
   });
 
-  it("places the June solstice (λ = 90°) in late June", () => {
-    const { monthIndex } = monthAndDayForDayOfYear(dayOfYearForEclipticLongitude(90));
-    expect(monthIndex).toBe(5); // June
+  it("puts the equinoxes and solstices on their usual dates", () => {
+    const dateAt = (lambda: number) => monthAndDayForDayOfYear(dayOfYearForEclipticLongitude(lambda));
+    expect(dateAt(0)).toEqual({ monthIndex: 2, dayOfMonth: 20 }); // March 20
+    expect(dateAt(90)).toEqual({ monthIndex: 5, dayOfMonth: 21 }); // June 21
+    expect(dateAt(180)).toEqual({ monthIndex: 8, dayOfMonth: 22 }); // September 22
+    expect(dateAt(270)).toEqual({ monthIndex: 11, dayOfMonth: 21 }); // December 21
+  });
+
+  it("returns every whole day of the year exactly, so no date slips to the day before", () => {
+    for (let day = 1; day <= 365; day++) {
+      expect(dayOfYearForEclipticLongitude(eclipticLongitudeForDayOfYear(day))).toBe(day);
+    }
   });
 });
 

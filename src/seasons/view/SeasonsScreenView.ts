@@ -54,6 +54,8 @@ const STAGE_MARGIN = 12;
 const LEFT_STAGE = { x: 12, y: 8, w: 576, h: 470 };
 const EARTH_STAGE = { x: 596, y: 8, w: 416, h: 232 };
 const SUNBEAM_STAGE = { x: 596, y: 248, w: 416, h: 230 };
+/** Space (px) on either side of a caption in the Earth close-up stage. */
+const CAPTION_MARGIN = 10;
 
 export type SeasonsScreenViewOptions = ScreenViewOptions;
 
@@ -175,7 +177,8 @@ export class SeasonsScreenView extends ScreenView {
     );
     attachSkyCameraInteraction(cameraTarget, {
       projection,
-      accessibleNameProperty: controls.starPositionStringProperty,
+      accessibleNameProperty: a11y.controls.celestialSphereStringProperty,
+      accessibleHelpTextProperty: a11y.controls.celestialSphereHelpStringProperty,
     });
     const sphereGroup = new Node({ children: [cameraTarget, new SeasonsSphereNode(projection, model)] });
 
@@ -235,20 +238,21 @@ export class SeasonsScreenView extends ScreenView {
     const earthCloseUp = new EarthCloseUpNode(model, {
       radius: 80,
       accessibleName: controls.observerLatitudeStringProperty,
-      accessibleHelpText: controls.dragLatitudeHintStringProperty,
+      accessibleHelpText: a11y.controls.observerFigureHelpStringProperty,
       accessibleObjectResponseProperty: latitudeResponseProperty,
     });
     earthCloseUp.center = earthCenter;
     const earthFromSun = new EarthFromSunNode(model, {
       radius: 82,
       accessibleName: controls.observerLatitudeStringProperty,
-      accessibleHelpText: controls.dragLatitudeHintStringProperty,
+      accessibleHelpText: a11y.controls.latitudeCircleHelpStringProperty,
       accessibleObjectResponseProperty: latitudeResponseProperty,
     });
     earthFromSun.center = earthCenter;
 
-    const latitudeCaption = caption(controls.dragLatitudeHintStringProperty);
-    latitudeCaption.leftTop = new Vector2(10, 8);
+    // One caption per view, since each has its own way to set the latitude.
+    const sideCaption = caption(controls.dragObserverHintStringProperty);
+    const sunCaption = caption(controls.dragLatitudeCircleHintStringProperty);
 
     const observerLatitudeReadout = makeReadout(
       controls.observerLatitudeStringProperty,
@@ -262,7 +266,7 @@ export class SeasonsScreenView extends ScreenView {
 
     earth.stage.addChild(
       new Node({
-        children: [earthCloseUp, earthFromSun, latitudeCaption, observerLatitudeReadout, earthLabelsCheckbox],
+        children: [earthCloseUp, earthFromSun, sideCaption, sunCaption, observerLatitudeReadout, earthLabelsCheckbox],
       }),
     );
     this.addChild(earth.stage);
@@ -272,12 +276,21 @@ export class SeasonsScreenView extends ScreenView {
       { value: "side", label: controls.viewFromSideStringProperty },
       { value: "sun", label: controls.viewFromSunStringProperty },
     ]);
-    earthViewRadio.panel.right = EARTH_STAGE.x + EARTH_STAGE.w - 8;
-    earthViewRadio.panel.top = EARTH_STAGE.y + 8;
+    // The panel grows with its translated labels; keep it in the corner and the captions clear of it.
+    earthViewRadio.panel.localBoundsProperty.link(() => {
+      earthViewRadio.panel.right = EARTH_STAGE.x + EARTH_STAGE.w - 8;
+      earthViewRadio.panel.top = EARTH_STAGE.y + 8;
+      for (const text of [sideCaption, sunCaption]) {
+        text.maxWidth = earthViewRadio.panel.left - EARTH_STAGE.x - 2 * CAPTION_MARGIN;
+        text.leftTop = new Vector2(CAPTION_MARGIN, 8);
+      }
+    });
     this.addChild(earthViewRadio.panel);
 
     Multilink.multilink([model.earthViewModeProperty], (mode: EarthViewMode) => {
       earthCloseUp.visible = mode === "side";
+      sideCaption.visible = mode === "side";
+      sunCaption.visible = mode === "sun";
       earthFromSun.visible = mode === "sun";
     });
 
@@ -327,7 +340,7 @@ export class SeasonsScreenView extends ScreenView {
       flowBoxSpacing: 14,
       playPauseStepButtonOptions: {
         stepForwardButtonOptions: {
-          listener: () => model.stepForward(1 / 60),
+          listener: () => model.stepForward(),
         },
       },
       speedRadioButtonGroupOptions: {
@@ -352,7 +365,7 @@ export class SeasonsScreenView extends ScreenView {
         delta: 1,
         titleNodeOptions: { font, fill: textColor },
         numberDisplayOptions: {
-          decimalPlaces: 0,
+          decimalPlaces: 1,
           textOptions: { font, fill: BasicCoordinatesAndSeasonsColors.controlSurfaceTextColorProperty },
         },
         accessibleName: controls.latitudeStringProperty,

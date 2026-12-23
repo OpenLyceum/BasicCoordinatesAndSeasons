@@ -39,6 +39,7 @@ import BasicCoordinatesAndSeasonsColors from "../../BasicCoordinatesAndSeasonsCo
 import type { CoordinateFormat } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import { CONTROL_FONT_SIZE, OBLIQUITY_DEGREES, STAR_RADIUS } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import BasicCoordinatesAndSeasonsHotkeyData from "../../common/BasicCoordinatesAndSeasonsHotkeyData.js";
+import { formatHours } from "../../common/formatAngles.js";
 import {
   greatCircleDeclination,
   HOURS_PER_DAY,
@@ -59,6 +60,7 @@ import {
 } from "../model/BrightStarCatalog.js";
 import { ZODIAC_CONSTELLATIONS } from "../model/ZodiacConstellations.js";
 import { magToRadius } from "./StarFieldNode.js";
+import { decToMapY, greatCircleMapPoints, raToMapX, unwrapRaPair } from "./skyMapGeometry.js";
 
 export type FlatSkyMapNodeOptions = {
   width: number;
@@ -73,7 +75,6 @@ const RA_GRID_STEP_HOURS = 3;
 const DEC_GRID_STEP_DEG = 30;
 const RA_STEP_HOURS = 0.25;
 const DEC_STEP_DEG = 1;
-const EC_STEPS = 120;
 /** Thickness (px) of the checkered neatline. */
 const BORDER_THICKNESS = 7;
 /** Gap (px) between the map edge and the coordinate number labels sitting outside it. */
@@ -96,25 +97,6 @@ function galacticDec(raHours: number): number {
   return greatCircleDeclination(raHours, NORTH_GALACTIC_POLE_RA_HOURS, NORTH_GALACTIC_POLE_DEC_DEGREES);
 }
 
-function buildGreatCirclePath(
-  raToX: (ra: number) => number,
-  decToY: (dec: number) => number,
-  decFn: (ra: number) => number,
-): Shape {
-  const shape = new Shape();
-  for (let i = 0; i <= EC_STEPS; i++) {
-    const ra = (24 * i) / EC_STEPS;
-    const x = raToX(ra);
-    const y = decToY(decFn(ra));
-    if (i === 0) {
-      shape.moveTo(x, y);
-    } else {
-      shape.lineTo(x, y);
-    }
-  }
-  return shape;
-}
-
 export class FlatSkyMapNode extends Node {
   private readonly starDot: Path;
 
@@ -123,6 +105,7 @@ export class FlatSkyMapNode extends Node {
     decProperty: PhetioProperty<number>,
     constellationsVisibleProperty: TReadOnlyProperty<boolean>,
     raOffsetProperty: Property<number>,
+    gridVisibleProperty: TReadOnlyProperty<boolean>,
     celestialEquatorVisibleProperty: TReadOnlyProperty<boolean>,
     eclipticVisibleProperty: TReadOnlyProperty<boolean>,
     galacticEquatorVisibleProperty: TReadOnlyProperty<boolean>,
@@ -136,8 +119,16 @@ export class FlatSkyMapNode extends Node {
     const mapHeight = options.height;
     const pxPerHour = mapWidth / 24;
 
-    const raToX = (raHours: number): number => (mapWidth * (24 - (raHours % 24))) / 24;
-    const decToY = (decDeg: number): number => (mapHeight * (90 - decDeg)) / 180;
+    const raToX = (raHours: number): number => raToMapX(raHours, mapWidth);
+    const decToY = (decDeg: number): number => decToMapY(decDeg, mapHeight);
+    const greatCircleShape = (decAtRa: (raHours: number) => number): Shape => {
+      const shape = new Shape();
+      // The first lineTo on an empty shape only starts the subpath.
+      for (const point of greatCircleMapPoints(decAtRa, mapWidth, mapHeight)) {
+        shape.lineToPoint(point);
+      }
+      return shape;
+    };
     const xToRa = (x: number): number => 24 - (24 * x) / mapWidth;
     const yToDec = (y: number): number => 90 - (180 * y) / mapHeight;
     /** Positive modulo (result always in [0, n)). */
@@ -177,6 +168,7 @@ export class FlatSkyMapNode extends Node {
 
     // Toggleable path/node handles collected across every tile so a single
     // visibility link can flip all three copies at once.
+    const gridPaths: Path[] = [];
     const eqPaths: Path[] = [];
     const eclipticPaths: Path[] = [];
     const galacticPaths: Path[] = [];
@@ -218,16 +210,17 @@ export class FlatSkyMapNode extends Node {
         stroke: BasicCoordinatesAndSeasonsColors.celestialEquatorColorProperty,
         lineWidth: 1,
       });
-      const eclipticPath = new Path(buildGreatCirclePath(raToX, decToY, eclipticDec), {
+      const eclipticPath = new Path(greatCircleShape(eclipticDec), {
         stroke: BasicCoordinatesAndSeasonsColors.eclipticColorProperty,
         lineWidth: 1,
         opacity: 0.8,
       });
-      const galacticPath = new Path(buildGreatCirclePath(raToX, decToY, galacticDec), {
+      const galacticPath = new Path(greatCircleShape(galacticDec), {
         stroke: BasicCoordinatesAndSeasonsColors.galacticEquatorColorProperty,
         lineWidth: 1,
         opacity: 0.8,
       });
+      gridPaths.push(gridPath);
       eqPaths.push(eqPath);
       eclipticPaths.push(eclipticPath);
       galacticPaths.push(galacticPath);
@@ -257,7 +250,8 @@ export class FlatSkyMapNode extends Node {
           const a = constellation.stars[i];
           const b = constellation.stars[j];
           if (a && b) {
-            zShape.moveTo(raToX(a.raHours), decToY(a.decDeg)).lineTo(raToX(b.raHours), decToY(b.decDeg));
+            const [raA, raB] = unwrapRaPair(a.raHours, b.raHours);
+            zShape.moveTo(raToX(raA), decToY(a.decDeg)).lineTo(raToX(raB), decToY(b.decDeg));
           }
         }
       }
@@ -343,7 +337,7 @@ export class FlatSkyMapNode extends Node {
             minutes: totalMinutes % 60,
           });
         }
-        return StringUtils.fillIn(decimalPattern, { value: toFixed(ra, 1) });
+        return StringUtils.fillIn(decimalPattern, { value: formatHours(ra) });
       },
     );
     const decLabelProperty = new DerivedProperty(
@@ -497,7 +491,7 @@ export class FlatSkyMapNode extends Node {
       indicator.update({
         equatorY: decToY(0),
         referenceScreenX: mod(raToX(0) - pixelShift, mapWidth),
-        horizontalDeltaX: raToX(ra) - raToX(0),
+        horizontalDeltaX: raToX(normalizeHours(ra)) - raToX(0),
         markerScreenX,
         markerY,
       });
@@ -507,6 +501,11 @@ export class FlatSkyMapNode extends Node {
     constellationsVisibleProperty.link((visible) => {
       for (const node of zodiacNodes) {
         node.visible = visible;
+      }
+    });
+    gridVisibleProperty.link((visible) => {
+      for (const path of gridPaths) {
+        path.visible = visible;
       }
     });
     celestialEquatorVisibleProperty.link((visible) => {

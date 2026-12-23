@@ -27,7 +27,8 @@ import { EarthGlobeNode } from "../../common/view/EarthGlobeNode.js";
 import { smallCirclePoints } from "../../common/view/skyGraphics.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { SeasonsModel } from "../model/SeasonsModel.js";
-import { SunMarkerNode } from "./SunMarkerNode.js";
+import { SUN_RADIUS, SunMarkerNode } from "./SunMarkerNode.js";
+import { sunArrowLength } from "./seasonsViewGeometry.js";
 
 const NCP = new Vector3(0, 0, 1);
 const SCP = new Vector3(0, 0, -1);
@@ -83,6 +84,9 @@ export class SeasonsSphereNode extends Node {
       headWidth: 16,
       headHeight: 16,
       tailWidth: 6,
+      // Shrink the head when the Sun is nearly in line with Earth and the arrow is short.
+      isHeadDynamic: true,
+      scaleTailToo: true,
     });
 
     // ── Full-word label overlay, toggled by the single "labels" checkbox ─────────
@@ -164,8 +168,10 @@ export class SeasonsSphereNode extends Node {
         // Sun-direction arrow: from the Earth centre toward the projected Sun.
         const sunPoint = projection.project(raDecToVector3(sunRa, sunDec));
         const toSun = sunPoint.minus(center);
-        if (toSun.magnitude > 1e-3) {
-          const tip = center.plus(toSun.normalized().timesScalar(projection.radius * SUN_ARROW_LENGTH_RATIO));
+        const arrowLength = sunArrowLength(toSun.magnitude, SUN_RADIUS, projection.radius * SUN_ARROW_LENGTH_RATIO);
+        sunArrow.visible = arrowLength > 0;
+        if (sunArrow.visible) {
+          const tip = center.plus(toSun.normalized().timesScalar(arrowLength));
           sunArrow.setTailAndTip(center.x, center.y, tip.x, tip.y);
         }
 

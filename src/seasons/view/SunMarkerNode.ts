@@ -13,7 +13,8 @@ import BasicCoordinatesAndSeasonsColors from "../../BasicCoordinatesAndSeasonsCo
 import { raDecToVector3 } from "../../common/SkyCoordinates.js";
 import type { SkyProjection } from "../../common/SkyProjection.js";
 
-const SUN_RADIUS = 8;
+/** Radius (px) of the Sun's disc on the sphere. */
+export const SUN_RADIUS = 8;
 
 export class SunMarkerNode extends Node {
   public constructor(

@@ -3,8 +3,9 @@
  *
  * A side-on close-up of the Earth with the Sun far to the right (horizontal
  * parallel rays). The day hemisphere is the right half, night the left, split by
- * a vertical terminator. The latitude grid (equator + tropics) is tilted by the
- * Sun's declination δ, so the subsolar point (screen-rightmost, sun overhead)
+ * a vertical terminator. Earth's axis lies in the plane of the screen, so the
+ * parallels are seen edge-on. Land, grid and axis are all tilted by the Sun's
+ * declination δ, so the subsolar point (screen-rightmost, sun overhead)
  * sits at latitude δ; the observer marker rides the sunward limb at latitude φ,
  * where the angle between the horizontal ray and the local vertical is the noon
  * Sun altitude 90° − |φ − δ|.
@@ -26,9 +27,13 @@ import { addFrontHemisphereSphericalPolygon } from "../../common/view/skyGraphic
 import { speakValueOnFocus } from "../../common/view/speakValueOnFocus.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { SeasonsModel } from "../model/SeasonsModel.js";
+import { sideViewFrameMatrix } from "./seasonsViewGeometry.js";
 
-// Ecliptic (orbital) north pole in the RA/Dec frame; kept "up" so the axis leans by season.
-const ECLIPTIC_POLE = raDecToVector3(18, 90 - OBLIQUITY_DEGREES);
+const NCP = new Vector3(0, 0, 1);
+const SCP = new Vector3(0, 0, -1);
+
+/** Position of a parallel's label along its chord, from the midnight limb (0) to the noon limb (1). */
+const LABEL_CHORD_FRACTION = 0.81;
 
 /** Converts a unit shore-data point (earth-fixed) into an RA-frame direction. */
 const shorePointToVector = (point: EarthShorePoint): Vector3 => {
@@ -51,15 +56,6 @@ export type EarthCloseUpNodeOptions = {
 
 const clampLatitude = (lat: number): number => Math.max(LATITUDE_RANGE.min, Math.min(LATITUDE_RANGE.max, lat));
 
-/** A latitude small-circle projected onto the side view as an ellipse. */
-const latitudeEllipse = (radius: number, latitudeDeg: number): Shape => {
-  const lat = degToRad(latitudeDeg);
-  const ringRadius = radius * Math.cos(lat); // half-width of the parallel
-  const centerY = -radius * Math.sin(lat); // height of the parallel's centre
-  // Edge-on, a parallel projects to a thin ellipse (vertical semi-axis ≈ 18% width).
-  return Shape.ellipse(0, centerY, ringRadius, ringRadius * 0.18, 0);
-};
-
 export class EarthCloseUpNode extends Node {
   public constructor(model: SeasonsModel, options: EarthCloseUpNodeOptions) {
     const r = options.radius;
@@ -71,7 +67,7 @@ export class EarthCloseUpNode extends Node {
     });
 
     // Continents: a real orthographic globe viewed from the side (Sun to the right,
-    // ecliptic pole up). The night overlay below darkens the far (left) half. The
+    // axis in the plane of the screen). The night overlay below darkens the far (left) half. The
     // camera is driven by the Sun direction so the face turns with the date.
     const projection = new SkyProjection({ center: Vector2.ZERO, radius: r });
     const land = new Path(null, {
@@ -91,7 +87,7 @@ export class EarthCloseUpNode extends Node {
       { fill: BasicCoordinatesAndSeasonsColors.terminatorShadeColorProperty },
     );
 
-    // Tilted latitude grid (rotated by δ), redrawn each frame.
+    // Tilted latitude grid, redrawn as the declination changes.
     const grid = new Path(null, {
       stroke: BasicCoordinatesAndSeasonsColors.gridColorProperty,
       lineWidth: 0.75,
@@ -168,24 +164,11 @@ export class EarthCloseUpNode extends Node {
       speakValueOnFocus(observer, options.accessibleObjectResponseProperty);
     }
 
-    // Drive the side camera from the Sun direction: the Sun sits at the right limb
-    // (screen-right = Sun), the ecliptic pole is up, so continents turn with the date
-    // and Earth's axis leans with the season. Redraws the land each time.
+    // Drive the side camera from the Sun direction: the Sun sits at the right limb and
+    // Earth's axis leans in the plane of the screen, so continents turn with the date.
+    // Redraws the land each time.
     Multilink.multilink([model.sunRightAscensionProperty, model.sunDeclinationProperty], (raHours, decDeg) => {
-      const sun = raDecToVector3(raHours, decDeg);
-      const toward = sun.cross(ECLIPTIC_POLE).normalized().negated(); // Sun on the right limb
-      const right = toward.cross(ECLIPTIC_POLE).normalized();
-      projection.frameMatrixProperty.value = Matrix3.rowMajor(
-        right.x,
-        right.y,
-        right.z,
-        toward.x,
-        toward.y,
-        toward.z,
-        ECLIPTIC_POLE.x,
-        ECLIPTIC_POLE.y,
-        ECLIPTIC_POLE.z,
-      );
+      projection.frameMatrixProperty.value = sideViewFrameMatrix(raHours, decDeg);
 
       const landShape = new Shape();
       for (const polygon of getEarthShorePolygons("high")) {
@@ -201,43 +184,44 @@ export class EarthCloseUpNode extends Node {
       land.shape = landShape;
     });
 
+    // Everything else goes through the same projection as the land. The noon meridian
+    // (the Sun's right ascension) is the sunward limb.
     Multilink.multilink(
-      [model.sunDeclinationProperty, model.latitudeProperty, model.subsolarPointVisibleProperty],
-      (dec, latitude, subsolarVisible) => {
-        const tilt = degToRad(dec); // N pole leans toward the Sun (right) by δ.
-        const rot = Matrix3.rotationZ(tilt);
+      [
+        projection.viewMatrixProperty,
+        model.sunRightAscensionProperty,
+        model.sunDeclinationProperty,
+        model.latitudeProperty,
+        model.subsolarPointVisibleProperty,
+      ],
+      (_matrix, sunRa, sunDec, latitude, subsolarVisible) => {
+        const noonPoint = (lat: number): Vector2 => projection.project(raDecToVector3(sunRa, lat));
+        const midnightPoint = (lat: number): Vector2 => projection.project(raDecToVector3(sunRa + 12, lat));
 
-        // Latitude grid: equator + tropics + polar circles, tilted by δ.
+        // Latitude grid: equator + tropics + polar circles, seen edge-on as chords.
         const gridShape = new Shape();
-        for (const lat of [0, OBLIQUITY_DEGREES, -OBLIQUITY_DEGREES, POLAR_CIRCLE_LAT, -POLAR_CIRCLE_LAT]) {
-          gridShape.subpaths.push(...latitudeEllipse(r, lat).transformed(rot).subpaths);
+        for (const { lat } of circleLabels) {
+          gridShape.moveToPoint(midnightPoint(lat)).lineToPoint(noonPoint(lat));
         }
         grid.shape = gridShape;
 
         // Reference-circle labels ride the sunward side of each parallel, stacked
         // along the tilted axis; poles sit at the axis tips.
         for (const { label, lat } of circleLabels) {
-          const latRad = degToRad(lat);
-          const local = new Vector2(r * Math.cos(latRad) * 0.62, -r * Math.sin(latRad));
-          label.center = rot.timesVector2(local);
+          label.center = midnightPoint(lat).blend(noonPoint(lat), LABEL_CHORD_FRACTION);
         }
 
-        // Rotation axis, tilted by δ.
-        const north = rot.timesVector2(new Vector2(0, -r));
-        northAxis.shape = new Shape().moveTo(0, 0).lineTo(north.x, north.y);
-        southAxis.shape = new Shape().moveTo(0, 0).lineTo(-north.x, -north.y);
+        // Rotation axis, leaning toward the Sun by δ.
+        northAxis.shape = new Shape().moveTo(0, 0).lineToPoint(projection.project(NCP));
+        southAxis.shape = new Shape().moveTo(0, 0).lineToPoint(projection.project(SCP));
 
-        // Subsolar point: sun overhead → screen-rightmost point (latitude δ).
-        subsolarDot.center = new Vector2(r, 0);
+        // Subsolar point: Sun overhead, the screen-rightmost point (latitude δ).
+        subsolarDot.center = noonPoint(sunDec);
         subsolarDot.visible = subsolarVisible;
 
-        // Observer at latitude φ on the sunward limb: screen angle (φ − δ) from horizontal.
-        // Plant the feet on the limb and rotate so the figure's head (local −y) points
-        // radially outward (the local vertical); rotating (0,−1) by (π/2 − β) does this.
-        const beta = degToRad(latitude - dec);
-        observer.matrix = Matrix3.translation(r * Math.cos(beta), -r * Math.sin(beta)).timesMatrix(
-          Matrix3.rotationZ(Math.PI / 2 - beta),
-        );
+        // Observer at local noon: feet on the limb, head (local −y) pointing radially outward.
+        const feet = noonPoint(latitude);
+        observer.matrix = Matrix3.translationFromVector(feet).timesMatrix(Matrix3.rotationZ(feet.angle + Math.PI / 2));
       },
     );
 

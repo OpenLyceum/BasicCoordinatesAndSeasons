@@ -29,6 +29,7 @@ import {
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/BasicCoordinatesAndSeasonsButtonOptions.js";
 import { SIM_CHECKBOX_OPTIONS } from "../../common/BasicCoordinatesAndSeasonsControlOptions.js";
 import { BasicCoordinatesAndSeasonsPanel } from "../../common/BasicCoordinatesAndSeasonsPanel.js";
+import { formatHours } from "../../common/formatAngles.js";
 import { SkyProjection } from "../../common/SkyProjection.js";
 import { attachSkyCameraInteraction } from "../../common/view/attachSkyCameraInteraction.js";
 import { CelestialSphereNode } from "../../common/view/CelestialSphereNode.js";
@@ -77,7 +78,7 @@ export class CelestialScreenView extends ScreenView {
     // Live spoken RA/Dec response shared by the flat-map star and the sphere guide
     // star, so keyboard users hear the coordinate as they nudge either one.
     const positionResponseProperty = new PatternStringProperty(a11y.positionResponsePatternStringProperty, {
-      ra: new DerivedProperty([model.starRaProperty], (ra) => toFixed(ra, 1)),
+      ra: new DerivedProperty([model.starRaProperty], (ra) => formatHours(ra)),
       dec: new DerivedProperty([model.starDecProperty], (dec) => toFixed(dec, 1)),
     });
 
@@ -87,6 +88,7 @@ export class CelestialScreenView extends ScreenView {
       model.starDecProperty,
       model.constellationsVisibleProperty,
       model.raOffsetProperty,
+      model.gridVisibleProperty,
       model.celestialEquatorVisibleProperty,
       model.eclipticVisibleProperty,
       model.galacticEquatorVisibleProperty,
@@ -325,6 +327,7 @@ export class CelestialScreenView extends ScreenView {
     const resetAllButton = new ResetAllButton({
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,
       listener: () => {
+        readoutNode.cancelEditing();
         model.reset();
         this.reset();
         projection.reset();

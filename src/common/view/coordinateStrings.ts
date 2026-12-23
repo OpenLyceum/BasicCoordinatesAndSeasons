@@ -11,6 +11,7 @@ import { DerivedProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { toFixed } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
 import { StringManager } from "../../i18n/StringManager.js";
+import { formatHours } from "../formatAngles.js";
 
 const DECIMAL_PLACES = 1;
 
@@ -26,7 +27,7 @@ export function createDegreesStringProperty(valueProperty: TReadOnlyProperty<num
 export function createHoursStringProperty(valueProperty: TReadOnlyProperty<number>): TReadOnlyProperty<string> {
   const controls = StringManager.getInstance().getControlStrings();
   return new DerivedProperty([controls.hoursPatternStringProperty, valueProperty], (pattern, value) =>
-    StringUtils.fillIn(pattern, { value: toFixed(value, DECIMAL_PLACES) }),
+    StringUtils.fillIn(pattern, { value: formatHours(value, DECIMAL_PLACES) }),
   );
 }
 

@@ -38,7 +38,7 @@ Three **independent** screen models — no shared root state. Terrestrial and Ce
 
 **Shared gotchas**
 
-- Seasons physics: `sin δ☉ = sin ε · sin λ☉` with fixed **ε = 23.4°**; animation ≈ **5 simulated days per real second** at normal speed.
+- Seasons physics: `sin δ☉ = sin ε · sin λ☉` with fixed **ε = 23.4°**; date ↔ λ☉ uses the first-order equation of centre; animation ≈ **5 simulated days per real second** at normal speed.
 - `SkyCoordinates` alt-az helpers are tested and reserved for sibling sims; unused on Terrestrial/Celestial here.
 - Default earth map resolution is **`high`** (Natural Earth); overridable via Preferences and `?earthMapResolution=`.
 - Sphere paint order follows RotatingSky: back layer (dashed far side) → opaque fills → front layer → stars last.
@@ -62,7 +62,10 @@ Each screen registers its own `*ScreenSummaryContent` (live `currentDetailsConte
 | `SunPosition.test.ts` | Cardinal δ☉/α☉, noon altitude, day↔λ☉, calendar |
 | `SkyCoordinates.test.ts` | RA/Dec vectors, alt-az round-trips |
 | `skyGraphics.test.ts` | Projection helpers |
-| `formatAngles.test.ts` | DMS formatting |
+| `formatAngles.test.ts` | DMS formatting, RA wrap after rounding |
+| `seasonsViewGeometry.test.ts` | Axis lean in the orbit and side views |
+| `skyMapGeometry.test.ts` | Curves and constellation lines across 0ʰ |
+| `NumberFieldEditor.test.ts` | Coordinate-field editing rules |
 | `TerrestrialModel.test.ts`, `CelestialModel.test.ts`, `SeasonsModel.test.ts` | Defaults, reset, stepping |
 | `TimeModel.test.ts` | Play/pause elapsed time |
 | `memory-leak.test.ts` | `TimeModel` dispose + GC |

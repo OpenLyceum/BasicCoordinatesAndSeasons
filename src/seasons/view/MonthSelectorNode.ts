@@ -8,7 +8,7 @@
  * Clicking a month jumps the Sun to the first of that month.
  */
 
-import { DerivedProperty, Multilink, type TReadOnlyProperty } from "scenerystack/axon";
+import { Multilink, type TReadOnlyProperty } from "scenerystack/axon";
 import type { Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import {
@@ -24,7 +24,7 @@ import {
 } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import BasicCoordinatesAndSeasonsColors from "../../BasicCoordinatesAndSeasonsColors.js";
-import { CONTROL_FONT_SIZE } from "../../BasicCoordinatesAndSeasonsConstants.js";
+import { CONTROL_FONT_SIZE, SEASONS_DAY_STEP } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import BasicCoordinatesAndSeasonsHotkeyData from "../../common/BasicCoordinatesAndSeasonsHotkeyData.js";
 import { eclipticLongitudeForDayOfYear, firstDayOfYearForMonth } from "../../common/SunPosition.js";
 import { speakValueOnFocus } from "../../common/view/speakValueOnFocus.js";
@@ -36,12 +36,13 @@ const MONTH_START_DAYS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334,
 const DAYS_PER_YEAR = 365;
 const STRIP_WIDTH = 330;
 const STRIP_HEIGHT = CONTROL_FONT_SIZE + 6;
-const DAY_STEP = 1;
+/** Widest a month abbreviation may be drawn, so it stays inside the shortest month. */
+const LABEL_MAX_WIDTH = 24;
 
 export class MonthSelectorNode extends Node {
   public constructor(model: SeasonsModel, dateResponseProperty?: TReadOnlyProperty<string>) {
     const controls = StringManager.getInstance().getControlStrings();
-    const months = controls.months;
+    const months = controls.monthAbbreviations;
     const monthProps: TReadOnlyProperty<string>[] = [
       months.januaryStringProperty,
       months.februaryStringProperty,
@@ -73,12 +74,14 @@ export class MonthSelectorNode extends Node {
 
     // Month abbreviations, centred within each segment; clicking jumps to the 1st.
     const labels: Text[] = monthProps.map((prop, monthIndex) => {
-      const abbrevProperty = new DerivedProperty([prop], (name) => name.substring(0, 3));
-      const label = new Text(abbrevProperty, { font, fill: textColor, cursor: "pointer" });
+      const label = new Text(prop, { font, fill: textColor, cursor: "pointer", maxWidth: LABEL_MAX_WIDTH });
       const segmentStart = MONTH_START_DAYS[monthIndex] ?? 0;
       const segmentEnd = MONTH_START_DAYS[monthIndex + 1] ?? DAYS_PER_YEAR;
-      label.centerX = (dayToX(segmentStart) + dayToX(segmentEnd)) / 2;
-      label.centerY = STRIP_HEIGHT / 2;
+      // Re-centre whenever a locale change resizes the text.
+      label.localBoundsProperty.link(() => {
+        label.centerX = (dayToX(segmentStart) + dayToX(segmentEnd)) / 2;
+        label.centerY = STRIP_HEIGHT / 2;
+      });
       label.addInputListener(
         new FireListener({
           fire: () => {
@@ -142,9 +145,9 @@ export class MonthSelectorNode extends Node {
         fire: (_event, keysPressed) => {
           const day = model.dayOfYearProperty.value;
           if (keysPressed === "arrowRight" || keysPressed === "arrowUp") {
-            model.sunEclipticLongitudeProperty.value = eclipticLongitudeForDayOfYear(day + DAY_STEP);
+            model.sunEclipticLongitudeProperty.value = eclipticLongitudeForDayOfYear(day + SEASONS_DAY_STEP);
           } else if (keysPressed === "arrowLeft" || keysPressed === "arrowDown") {
-            model.sunEclipticLongitudeProperty.value = eclipticLongitudeForDayOfYear(day - DAY_STEP);
+            model.sunEclipticLongitudeProperty.value = eclipticLongitudeForDayOfYear(day - SEASONS_DAY_STEP);
           }
         },
       }),

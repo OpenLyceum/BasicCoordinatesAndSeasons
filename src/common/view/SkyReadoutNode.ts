@@ -10,8 +10,10 @@
 
 import type { PhetioProperty } from "scenerystack/axon";
 import { Multilink } from "scenerystack/axon";
+import { toFixed } from "scenerystack/dot";
 import { VBox } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
+import { formatHours } from "../formatAngles.js";
 import { normalizeHours } from "../SkyCoordinates.js";
 import { EditableNumberFieldNode } from "./EditableNumberFieldNode.js";
 
@@ -25,6 +27,9 @@ export type SkyReadoutNodeOptions = {
 const COORDINATE_DECIMAL_PLACES = 1;
 
 export class SkyReadoutNode extends VBox {
+  private readonly raField: EditableNumberFieldNode;
+  private readonly decField: EditableNumberFieldNode;
+
   public constructor(options: SkyReadoutNodeOptions) {
     const controls = StringManager.getInstance().getControlStrings();
     const { raProperty, decProperty } = options;
@@ -32,7 +37,7 @@ export class SkyReadoutNode extends VBox {
     const raField = new EditableNumberFieldNode({
       labelProperty: controls.rightAscensionLongStringProperty,
       unit: " h",
-      decimalPlaces: COORDINATE_DECIMAL_PLACES,
+      formatValue: (value) => formatHours(value, COORDINATE_DECIMAL_PLACES),
       onCommit: (value) => {
         raProperty.value = normalizeHours(value);
       },
@@ -41,7 +46,7 @@ export class SkyReadoutNode extends VBox {
     const decField = new EditableNumberFieldNode({
       labelProperty: controls.declinationLongStringProperty,
       unit: " °",
-      decimalPlaces: COORDINATE_DECIMAL_PLACES,
+      formatValue: (value) => toFixed(value, COORDINATE_DECIMAL_PLACES),
       onCommit: (value) => {
         decProperty.value = Math.max(-90, Math.min(90, value));
       },
@@ -49,12 +54,18 @@ export class SkyReadoutNode extends VBox {
 
     super({ align: "left", spacing: 2, children: [raField, decField] });
 
-    raField.setFieldEnabled(true);
-    decField.setFieldEnabled(true);
+    this.raField = raField;
+    this.decField = decField;
 
     Multilink.multilink([raProperty, decProperty], (ra, dec) => {
       raField.setDisplayValue(ra);
       decField.setDisplayValue(dec);
     });
+  }
+
+  /** Discards an edit in progress, for Reset All. */
+  public cancelEditing(): void {
+    this.raField.cancelEditing();
+    this.decField.cancelEditing();
   }
 }

@@ -21,6 +21,14 @@ The matching initial latitudes on Terrestrial and Seasons are independent.
   back into the clock would lose fractional days and change the year length.
 - `SunbeamSpreadNode` must test for daylight before dividing by the sine of
   altitude. Preserve the clipping near grazing incidence.
+- `seasonsViewGeometry.ts` fixes the screen directions of the orbit and side views.
+  Earth is on the left in June so that the fixed axis leans toward the Sun. In the
+  side view the land, grid, axis and observer share one projection.
+- `skyMapGeometry.ts` does not wrap right ascension, so curves reach 24ʰ at the
+  left edge and constellation lines across 0ʰ overhang into the next tile.
+- `EditableNumberFieldNode` mirrors a real text input in the parallel DOM.
+  `NumberFieldEditor` holds the editing rules: leaving the field applies the entry,
+  and the text is always redrawn from the model afterwards.
 - `FlatSkyMapNode` rounds total minutes before splitting fields so a minute carry
   reaches the next hour or degree.
 

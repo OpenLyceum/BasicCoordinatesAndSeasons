@@ -27,7 +27,7 @@ import { Shape } from "scenerystack/kite";
 import { Circle, DragListener, KeyboardListener, Node } from "scenerystack/scenery";
 import { LATITUDE_RANGE, LOCATION_STEP_DEGREES } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import BasicCoordinatesAndSeasonsHotkeyData from "../../common/BasicCoordinatesAndSeasonsHotkeyData.js";
-import { HOURS_PER_DAY, raDecToVector3, radiansToHours, radToDeg } from "../../common/SkyCoordinates.js";
+import { HOURS_PER_DAY, raDecToVector3, radiansToHours, radToDeg, wrapLongitude } from "../../common/SkyCoordinates.js";
 import type { SkyProjection } from "../../common/SkyProjection.js";
 import { attachSkyCameraInteraction } from "../../common/view/attachSkyCameraInteraction.js";
 import { speakValueOnFocus } from "../../common/view/speakValueOnFocus.js";
@@ -37,12 +37,6 @@ const DEGREES_PER_HOUR = 360 / HOURS_PER_DAY;
 
 /** Radius (px) of the transparent grab target over the observer dot. */
 const MARKER_GRAB_RADIUS = 12;
-
-/** Positive modulo into [0, n). */
-const mod = (value: number, n: number): number => ((value % n) + n) % n;
-
-/** Wrap a longitude into [−180, 180). */
-const wrapLongitude = (deg: number): number => mod(deg + 180, 360) - 180;
 
 export class GlobeObserverDragNode extends Node {
   public constructor(

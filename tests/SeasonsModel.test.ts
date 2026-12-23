@@ -2,6 +2,7 @@
  * SeasonsModel.test.ts
  */
 
+import { TimeSpeed } from "scenerystack/scenery-phet";
 import { describe, expect, it } from "vitest";
 import { eclipticLongitudeForDayOfYear } from "../src/common/SunPosition.js";
 import { SeasonsModel } from "../src/seasons/model/SeasonsModel.js";
@@ -49,13 +50,24 @@ describe("SeasonsModel stepping", () => {
     expect(model.sunEclipticLongitudeProperty.value).toBe(DEFAULT_ECLIPTIC_LONGITUDE);
   });
 
-  it("advances one frame on Step Forward while paused", () => {
+  it("advances the displayed date by one day per Step Forward, at either speed", () => {
     const model = new SeasonsModel();
-    model.timer.isPlayingProperty.value = false;
-    model.sunEclipticLongitudeProperty.value = 0;
-    model.stepForward(1);
-    expect(model.sunEclipticLongitudeProperty.value).toBeGreaterThan(4);
-    expect(model.sunEclipticLongitudeProperty.value).toBeLessThan(6);
+    expect(model.monthDayProperty.value).toEqual({ monthIndex: 1, dayOfMonth: 10 });
+    model.stepForward();
+    expect(model.monthDayProperty.value).toEqual({ monthIndex: 1, dayOfMonth: 11 });
+    model.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
+    model.stepForward();
+    expect(model.monthDayProperty.value).toEqual({ monthIndex: 1, dayOfMonth: 12 });
+  });
+
+  it("plays 5 days per second at normal speed and a third of that at slow speed", () => {
+    const model = new SeasonsModel();
+    model.timer.isPlayingProperty.value = true;
+    model.step(1);
+    expect(model.dayOfYearProperty.value).toBeCloseTo(46, 6);
+    model.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
+    model.step(3);
+    expect(model.dayOfYearProperty.value).toBeCloseTo(51, 6);
   });
 
   it("advances the ecliptic longitude while playing", () => {
@@ -82,10 +94,22 @@ describe("SeasonsModel stepping", () => {
     model.latitudeProperty.value = -20;
     model.timer.isPlayingProperty.value = true;
     model.subsolarPointVisibleProperty.value = false;
+    model.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
+    model.viewModeProperty.value = "sphere";
+    model.earthViewModeProperty.value = "sun";
+    model.sunbeamModeProperty.value = "spread";
+    model.sphereLabelsVisibleProperty.value = true;
+    model.earthLabelsVisibleProperty.value = true;
     model.reset();
     expect(model.sunEclipticLongitudeProperty.value).toBe(DEFAULT_ECLIPTIC_LONGITUDE);
     expect(model.latitudeProperty.value).toBe(40.8);
     expect(model.timer.isPlayingProperty.value).toBe(false);
     expect(model.subsolarPointVisibleProperty.value).toBe(true);
+    expect(model.timer.timeSpeedProperty.value).toBe(TimeSpeed.NORMAL);
+    expect(model.viewModeProperty.value).toBe("orbit");
+    expect(model.earthViewModeProperty.value).toBe("side");
+    expect(model.sunbeamModeProperty.value).toBe("angle");
+    expect(model.sphereLabelsVisibleProperty.value).toBe(false);
+    expect(model.earthLabelsVisibleProperty.value).toBe(false);
   });
 });

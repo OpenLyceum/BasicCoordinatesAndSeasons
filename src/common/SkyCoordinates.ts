@@ -54,6 +54,9 @@ export const normalizeHours = (hours: number): number => ((hours % HOURS_PER_DAY
 /** Wraps a degree value into [0, 360). */
 export const normalizeDegrees = (deg: number): number => ((deg % 360) + 360) % 360;
 
+/** Wraps a longitude (+E) into [−180, 180). */
+export const wrapLongitude = (deg: number): number => normalizeDegrees(deg + 180) - 180;
+
 /** Hour angle H = LST − RA, wrapped into [−12, 12) hours. */
 const hourAngle = (raHours: number, lstHours: number): number => {
   const h = normalizeHours(lstHours - raHours);

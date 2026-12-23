@@ -16,7 +16,7 @@ import {
   type Property,
   type TReadOnlyProperty,
 } from "scenerystack/axon";
-import { Vector2 } from "scenerystack/dot";
+import { toFixed, Vector2 } from "scenerystack/dot";
 import { optionize } from "scenerystack/phet-core";
 import { HBox, Node, Rectangle, Text, VBox } from "scenerystack/scenery";
 import { PhetFont, ResetAllButton } from "scenerystack/scenery-phet";
@@ -30,6 +30,7 @@ import {
   type CoordinateFormat,
   DEFAULT_LONGITUDE,
   type EarthMapResolution,
+  LONGITUDE_RANGE,
   MAP_PAN_ANIMATION_DURATION,
   MAP_PAN_STEP_DEGREES,
   OBLIQUITY_DEGREES,
@@ -43,7 +44,7 @@ import {
 import { SIM_CHECKBOX_OPTIONS } from "../../common/BasicCoordinatesAndSeasonsControlOptions.js";
 import { BasicCoordinatesAndSeasonsPanel } from "../../common/BasicCoordinatesAndSeasonsPanel.js";
 import { formatLatitude, formatLatitudeDMS, formatLongitude, formatLongitudeDMS } from "../../common/formatAngles.js";
-import { degToRad } from "../../common/SkyCoordinates.js";
+import { degToRad, wrapLongitude } from "../../common/SkyCoordinates.js";
 import { SkyProjection } from "../../common/SkyProjection.js";
 import { EarthGlobeNode } from "../../common/view/EarthGlobeNode.js";
 import { EditableNumberFieldNode } from "../../common/view/EditableNumberFieldNode.js";
@@ -296,12 +297,12 @@ export class TerrestrialScreenView extends ScreenView {
     const globeWestButton = new ArrowButton("left", () => rotateGlobeBy(-GLOBE_ROTATE_STEP_RADIANS), {
       arrowWidth: 12,
       arrowHeight: 12,
-      accessibleName: a11y.controls.panWestStringProperty,
+      accessibleName: a11y.controls.rotateGlobeLeftStringProperty,
     });
     const globeEastButton = new ArrowButton("right", () => rotateGlobeBy(GLOBE_ROTATE_STEP_RADIANS), {
       arrowWidth: 12,
       arrowHeight: 12,
-      accessibleName: a11y.controls.panEastStringProperty,
+      accessibleName: a11y.controls.rotateGlobeRightStringProperty,
     });
     const globeButtons = new HBox({ spacing: 60, children: [globeWestButton, globeEastButton] });
     globeButtons.centerX = this.projection.center.x;
@@ -317,7 +318,7 @@ export class TerrestrialScreenView extends ScreenView {
     const latitudeField = new EditableNumberFieldNode({
       labelProperty: controls.latitudeStringProperty,
       unit: "°",
-      decimalPlaces: 1,
+      formatValue: (value) => toFixed(value, 1),
       onCommit: (value) => {
         model.latitudeProperty.value = model.latitudeProperty.range.constrainValue(value);
       },
@@ -327,9 +328,9 @@ export class TerrestrialScreenView extends ScreenView {
     const longitudeField = new EditableNumberFieldNode({
       labelProperty: controls.longitudeStringProperty,
       unit: "°",
-      decimalPlaces: 1,
+      formatValue: (value) => toFixed(value, 1),
       onCommit: (value) => {
-        model.longitudeProperty.value = model.longitudeProperty.range.constrainValue(value);
+        model.longitudeProperty.value = LONGITUDE_RANGE.contains(value) ? value : wrapLongitude(value);
       },
     });
     model.longitudeProperty.link((value) => longitudeField.setDisplayValue(value));
@@ -521,6 +522,8 @@ export class TerrestrialScreenView extends ScreenView {
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,
       listener: () => {
         this.geolocationGeneration++;
+        latitudeField.cancelEditing();
+        longitudeField.cancelEditing();
         this.reset();
         model.reset();
       },

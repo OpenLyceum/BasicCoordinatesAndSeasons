@@ -7,7 +7,8 @@
  * pass localized strings; they default to English N/S/E/W for the unit tests.
  */
 
-import { roundSymmetric, toFixed } from "scenerystack/dot";
+import { roundSymmetric, toFixed, toFixedNumber } from "scenerystack/dot";
+import { normalizeHours } from "./SkyCoordinates.js";
 
 export type HemisphereLetters = {
   north: string;
@@ -17,6 +18,11 @@ export type HemisphereLetters = {
 };
 
 const DEFAULT_HEMISPHERE_LETTERS: HemisphereLetters = { north: "N", south: "S", east: "E", west: "W" };
+
+/** Formats a right ascension in decimal hours, wrapping after rounding so 23.97ʰ reads `0.0`, never `24.0`. */
+export function formatHours(raHours: number, decimalPlaces = 1): string {
+  return toFixed(normalizeHours(toFixedNumber(raHours, decimalPlaces)), decimalPlaces);
+}
 
 /** Formats a latitude as e.g. `40.8° N` / `33.9° S`. */
 export function formatLatitude(

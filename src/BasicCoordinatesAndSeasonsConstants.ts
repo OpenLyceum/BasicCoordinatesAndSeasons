@@ -96,7 +96,7 @@ export const LONGITUDE_RANGE = new Range(-180, 180);
 /** Obliquity of the ecliptic ε (°), fixed. */
 export const OBLIQUITY_DEGREES = 23.4;
 
-/** Length of a year in days for the circular-orbit model. */
+/** Length of a year in days. */
 export const DAYS_PER_YEAR = 365.24;
 
 /**
@@ -105,6 +105,9 @@ export const DAYS_PER_YEAR = 365.24;
  * 0.005 days/ms).
  */
 export const SEASONS_ANIMATION_DAYS_PER_SECOND = 5;
+
+/** Days moved by one press of the step button, or of an arrow key on the month strip. */
+export const SEASONS_DAY_STEP = 1;
 
 /** Seasons playback speeds in display order → animation-rate multiplier (Slow runs at a third). */
 export const SEASONS_TIME_SPEED_MULTIPLIERS: ReadonlyMap<TimeSpeed, number> = new Map([
@@ -135,5 +138,6 @@ BasicCoordinatesAndSeasonsNamespace.register("BasicCoordinatesAndSeasonsConstant
   OBLIQUITY_DEGREES,
   DAYS_PER_YEAR,
   SEASONS_ANIMATION_DAYS_PER_SECOND,
+  SEASONS_DAY_STEP,
   SEASONS_TIME_SPEED_MULTIPLIERS,
 });

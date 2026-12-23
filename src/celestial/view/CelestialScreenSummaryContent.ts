@@ -9,6 +9,7 @@
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
 import { toFixed } from "scenerystack/dot";
 import { ScreenSummaryContent } from "scenerystack/sim";
+import { formatHours } from "../../common/formatAngles.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { CelestialModel } from "../model/CelestialModel.js";
 
@@ -16,7 +17,7 @@ export class CelestialScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: CelestialModel) {
     const a11y = StringManager.getInstance().getCelestialA11yStrings();
 
-    const raReadoutProperty = new DerivedProperty([model.starRaProperty], (ra) => toFixed(ra, 1));
+    const raReadoutProperty = new DerivedProperty([model.starRaProperty], (ra) => formatHours(ra));
     const decReadoutProperty = new DerivedProperty([model.starDecProperty], (dec) => toFixed(dec, 1));
 
     super({

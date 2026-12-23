@@ -11,7 +11,7 @@
  */
 
 import type { TReadOnlyProperty } from "scenerystack/axon";
-import { toFixed, type Vector2 } from "scenerystack/dot";
+import { roundSymmetric, type Vector2 } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
 import { DragListener, KeyboardListener, type Node } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -57,8 +57,9 @@ export const attachSkyCameraInteraction = <T extends Node>(
   const announceOrientation = (): void => {
     target.addAccessibleResponse(
       StringUtils.fillIn(rotatedPatternProperty.value, {
-        azimuth: toFixed(normalizeDegrees(radToDeg(projection.azimuthProperty.value)), 0),
-        elevation: toFixed(radToDeg(projection.elevationProperty.value), 0),
+        azimuth: normalizeDegrees(roundSymmetric(radToDeg(projection.azimuthProperty.value))),
+        // A negative projection elevation looks down from above; `+ 0` avoids a spoken "-0".
+        elevation: roundSymmetric(-radToDeg(projection.elevationProperty.value)) + 0,
       }),
     );
   };
@@ -96,6 +97,17 @@ export const attachSkyCameraInteraction = <T extends Node>(
       },
     }),
   );
+
+  // Alt + Left/Right is the browser's Back/Forward on Windows and Linux. Scenery does not
+  // cancel key defaults, so do it here or rotating the sphere could leave the sim.
+  target.addInputListener({
+    keydown: (event) => {
+      const domEvent = event.domEvent;
+      if (domEvent?.altKey && domEvent.key.startsWith("Arrow")) {
+        domEvent.preventDefault();
+      }
+    },
+  });
 
   target.addInputListener(
     new KeyboardListener({

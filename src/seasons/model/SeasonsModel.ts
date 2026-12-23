@@ -5,7 +5,7 @@
  * longitude λ☉ (0° = March equinox); day-of-year, declination, right ascension,
  * and noon Sun altitude are all derived from it (and the observer latitude) via
  * SunPosition.ts. A composed TimeModel drives play/pause; while playing, `step`
- * advances λ☉ at SEASONS_ANIMATION_DAYS_PER_SECOND.
+ * advances the date at SEASONS_ANIMATION_DAYS_PER_SECOND.
  */
 
 import {
@@ -18,10 +18,10 @@ import {
 import { Range } from "scenerystack/dot";
 import type { TModel } from "scenerystack/joist";
 import {
-  DAYS_PER_YEAR,
   DEFAULT_LATITUDE,
   LATITUDE_RANGE,
   SEASONS_ANIMATION_DAYS_PER_SECOND,
+  SEASONS_DAY_STEP,
   SEASONS_TIME_SPEED_MULTIPLIERS,
 } from "../../BasicCoordinatesAndSeasonsConstants.js";
 import {
@@ -132,20 +132,18 @@ export class SeasonsModel implements TModel {
   public step(dt: number): void {
     this.timer.step(dt);
     if (this.timer.isPlayingProperty.value) {
-      this.advanceSeason(dt);
+      this.advanceDays(SEASONS_ANIMATION_DAYS_PER_SECOND * this.timer.speedMultiplier * dt);
     }
   }
 
-  /** Advance one frame while paused — what the step-forward button needs. */
-  public stepForward(dt: number): void {
-    this.advanceSeason(dt);
+  /** Advance the date by one day, for the step-forward button. */
+  public stepForward(): void {
+    this.advanceDays(SEASONS_DAY_STEP);
   }
 
-  /** Move the Sun along the ecliptic by dt seconds of animation at the current speed. */
-  private advanceSeason(dt: number): void {
-    const delta = (360 / DAYS_PER_YEAR) * SEASONS_ANIMATION_DAYS_PER_SECOND * this.timer.speedMultiplier * dt;
-    const next = (this.sunEclipticLongitudeProperty.value + delta) % 360;
-    this.sunEclipticLongitudeProperty.value = next < 0 ? next + 360 : next;
+  /** Move the date, and with it the Sun along the ecliptic. */
+  private advanceDays(days: number): void {
+    this.sunEclipticLongitudeProperty.value = eclipticLongitudeForDayOfYear(this.dayOfYearProperty.value + days);
   }
 
   public reset(): void {

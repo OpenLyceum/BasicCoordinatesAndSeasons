@@ -7,7 +7,6 @@
   },
   "controls": {
     "latitude": "Latitude",
-    "unknownValue": "—",
     "fieldLabelPattern": "{{label}}:",
     "longitude": "Longitude",
     "rightAscensionLong": "ascension droite",
@@ -34,13 +33,13 @@
     "west": "O",
     "starPosition": "Position de l'étoile",
     "displayOptions": "Options d'affichage",
-    "showConstellations": "Constellations du zodiaque",
+    "showConstellations": "Constellations du zodiaque (carte)",
     "showGrid": "Grille",
     "showCelestialEquator": "Équateur céleste",
     "showEcliptic": "Écliptique",
     "showGalacticEquator": "Équateur galactique",
     "showEquinoxesAndSolstices": "Équinoxes et solstices",
-    "showCelestialPoles": "Pôles célestes",
+    "showCelestialPoles": "Pôles célestes (sphère)",
     "shiftMapLeft": "Décaler la carte vers la gauche",
     "shiftMapRight": "Décaler la carte vers la droite",
     "date": "Date",
@@ -51,7 +50,8 @@
     "celestialSphere": "Sphère céleste",
     "dragPerspectiveHint": "cliquez et glissez pour changer de perspective",
     "dragEarthHint": "cliquez et glissez la Terre pour changer sa position sur l'orbite",
-    "dragLatitudeHint": "le cercle de latitude rouge indique la latitude de l'observateur",
+    "dragObserverHint": "glissez la figurine pour changer la latitude",
+    "dragLatitudeCircleHint": "glissez le cercle rouge pour changer la latitude",
     "observerLatitude": "Latitude de l'observateur",
     "sunAltitude": "Altitude du Soleil",
     "viewFromSun": "Vue depuis le Soleil",
@@ -93,6 +93,20 @@
       "october": "octobre",
       "november": "novembre",
       "december": "décembre"
+    },
+    "monthAbbreviations": {
+      "january": "janv.",
+      "february": "févr.",
+      "march": "mars",
+      "april": "avr.",
+      "may": "mai",
+      "june": "juin",
+      "july": "juil.",
+      "august": "août",
+      "september": "sept.",
+      "october": "oct.",
+      "november": "nov.",
+      "december": "déc."
     },
     "labelValuePattern": "{{label}} : {{value}}",
     "degreesPattern": "{{value}}°",
@@ -151,6 +165,8 @@
         "showCities": "Étiqueter les villes de référence sur la carte",
         "panWest": "Faire défiler la carte vers l'ouest",
         "panEast": "Faire défiler la carte vers l'est",
+        "rotateGlobeLeft": "Faire pivoter le globe vers la gauche",
+        "rotateGlobeRight": "Faire pivoter le globe vers la droite",
         "globeObserver": "Observateur sur le globe",
         "globeObserverHelp": "Glissez le repère de l'observateur pour le déplacer, ou utilisez les touches fléchées pour ajuster sa latitude et sa longitude.",
         "globeOrientation": "Orientation du globe",
@@ -191,14 +207,15 @@
       "latitudeResponsePattern": "Latitude {{latitude}}",
       "controls": {
         "earth": "La Terre sur son orbite",
-        "earthHelp": "Déplacez la Terre sur son orbite, ou utilisez les touches fléchées, pour changer la date."
+        "earthHelp": "Déplacez la Terre sur son orbite, ou utilisez les touches fléchées, pour changer la date.",
+        "celestialSphere": "Sphère céleste",
+        "celestialSphereHelp": "Glissez ou utilisez les touches fléchées pour faire pivoter la sphère.",
+        "observerFigureHelp": "Glissez la figurine, ou utilisez les touches fléchées, pour changer la latitude de l'observateur.",
+        "latitudeCircleHelp": "Glissez le cercle de latitude rouge, ou utilisez les touches fléchées, pour changer la latitude de l'observateur."
       }
     },
     "common": {
-      "cameraRotatedResponsePattern": "Vue tournée à {{azimuth}}° autour et {{elevation}}° vers le haut.",
-      "fieldAccessibleNamePattern": "{{label}}, {{value}}",
-      "fieldEditResponsePattern": "Saisie : {{value}}",
-      "fieldBlank": "vide"
+      "cameraRotatedResponsePattern": "Vue tournée à {{azimuth}}° autour et {{elevation}}° vers le haut."
     }
   },
   "preferences": {
